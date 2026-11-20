@@ -2,7 +2,7 @@
 using System.ComponentModel;
 using System.Reflection;
 
-namespace System
+namespace Microsoft.Win32.TaskScheduler
 {
 	internal static class EnumUtil
 	{
