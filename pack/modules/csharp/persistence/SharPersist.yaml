@@ -1,0 +1,121 @@
+name: SharPersist
+authors:
+  - name: Anthony Rose
+    handle: Cx01N
+    link: https://twitter.com/Cx01N_
+description: |
+  C# module that uses SharPersist (Mandiant) for multi-technique Windows
+  persistence. Supports scheduled tasks, services, registry run keys, startup
+  folder shortcuts, WMI event subscriptions, and more. Each technique can be
+  added, removed, listed, or checked via subcommands.
+software: ''
+tactics: [TA0003]
+techniques: [T1053.005, T1543.003, T1547.001, T1547.009]
+background: true
+output_extension: ''
+needs_admin: false
+opsec_safe: false
+language: csharp
+min_language_version: ''
+options:
+  - name: Command
+    description: SharPersist command-line arguments.
+    required: true
+    value: '-h'
+    strict: false
+    suggested_values:
+      - '-h'
+      - '-t schtask -m add -n "MyTask" -c "C:\Windows\System32\cmd.exe" -a "/c calc.exe" -o hourly'
+      - '-t schtask -m list'
+      - '-t schtask -m remove -n "MyTask"'
+      - '-t service -m add -n "MySvc" -c "C:\Windows\System32\cmd.exe" -a "/c calc.exe"'
+      - '-t reg -m add -k "hkcurun" -v "MyKey" -c "C:\Windows\System32\cmd.exe" -a "/c calc.exe"'
+      - '-t startupfolder -m add -f "MyShortcut" -c "C:\Windows\System32\cmd.exe" -a "/c calc.exe"'
+csharp:
+  UnsafeCompile: false
+  CompatibleDotNetVersions:
+    - Net40
+  Code: |
+    using System;
+    using System.IO;
+    using System.Reflection;
+    using System.Text;
+
+    public static class Program
+    {
+        public static Stream OutputStream { get; set; }
+
+        public static void Main(string[] args)
+        {
+            using (StringWriter stringWriter = new StringWriter())
+            {
+                TextWriter originalOutput = Console.Out;
+                TextWriter originalError = Console.Error;
+
+                StreamWriter outputStreamWriter = null;
+                if (OutputStream != null)
+                {
+                    outputStreamWriter = new StreamWriter(OutputStream);
+                    outputStreamWriter.AutoFlush = true;
+                }
+
+                try
+                {
+                    MultiTextWriter multiWriter = new MultiTextWriter(stringWriter, outputStreamWriter);
+                    Console.SetOut(multiWriter);
+                    Console.SetError(multiWriter);
+
+                    string allArgs = string.Join(" ", args);
+                    string[] splitArgs = string.IsNullOrEmpty(allArgs.Trim())
+                        ? new string[0]
+                        : allArgs.Split(' ');
+
+                    MethodInfo mainMethod = typeof(SharPersist.SharPersist).GetMethod(
+                        "Main",
+                        BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static);
+                    if (mainMethod == null)
+                        throw new MissingMethodException("SharPersist.SharPersist", "Main(string[])");
+                    mainMethod.Invoke(null, new object[] { splitArgs });
+                }
+                catch (Exception ex)
+                {
+                    Exception actual = (ex is TargetInvocationException && ex.InnerException != null) ? ex.InnerException : ex;
+                    Console.Error.WriteLine($"Error: {actual.GetType().FullName}: {actual.Message}");
+                }
+                finally
+                {
+                    Console.SetOut(originalOutput);
+                    Console.SetError(originalError);
+                    Console.WriteLine(stringWriter.ToString());
+                    if (outputStreamWriter != null)
+                    {
+                        try { outputStreamWriter.Close(); } catch (IOException) { } catch (ObjectDisposedException) { }
+                    }
+                }
+            }
+        }
+
+        private class MultiTextWriter : TextWriter
+        {
+            private readonly TextWriter _writer1;
+            private readonly TextWriter _writer2;
+            public MultiTextWriter(TextWriter writer1, TextWriter writer2) { _writer1 = writer1; _writer2 = writer2; }
+            public override Encoding Encoding => _writer1?.Encoding ?? Encoding.UTF8;
+            public override void Write(char value) { _writer1?.Write(value); _writer2?.Write(value); }
+            public override void Write(string value) { _writer1?.Write(value); _writer2?.Write(value); }
+            public override void Flush() { _writer1?.Flush(); _writer2?.Flush(); }
+        }
+    }
+  ReferenceSourceLibraries:
+    - Name: SharPersist
+      Description: >-
+        Mandiant's SharPersist is a multi-technique Windows persistence toolkit
+        supporting scheduled tasks, services, registry keys, startup folder, and more.
+      Location: SharPersist\
+      Language: CSharp
+      CompatibleDotNetVersions:
+        - Net40
+      ReferenceAssemblies: []
+      EmbeddedResources: []
+  ReferenceAssemblies: []
+  EmbeddedResources: []
