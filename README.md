@@ -30,5 +30,4 @@ exact upstream commit. See `UPSTREAM.yaml` for full provenance details.
 |---|---|---|---|
 | `com/Interop.IWshRuntimeLibrary.dll` | tlbimp `tlbimp C:\Windows\System32\wshom.ocx /namespace:IWshRuntimeLibrary` | none | Microsoft (tlbimp-generated) |
 | `com/Interop.TaskScheduler.dll` | tlbimp `tlbimp C:\Windows\System32\taskschd.dll /namespace:TaskScheduler` | none | Microsoft (tlbimp-generated) |
-
 <!-- sources:end -->
