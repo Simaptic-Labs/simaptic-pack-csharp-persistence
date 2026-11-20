@@ -58,9 +58,13 @@ sources:
     repo: https://github.com/dahall/taskscheduler
 
 references:
-  - file: references/com/Interop.TaskScheduler.dll
-    source: 'Committed.Tlbimp: tlbimp C:\Windows\System32\taskschd.dll /namespace:TaskScheduler'
-    sha256: d8ba61f4a59945e97ebbd48735d0fe55120b5c9b9558b679839480de7371c314
-  - file: references/com/Interop.IWshRuntimeLibrary.dll
-    source: 'Committed.Tlbimp: tlbimp C:\Windows\System32\wshom.ocx /namespace:IWshRuntimeLibrary'
-    sha256: b467952ca4353f27b374419ad3a249f194efe447a5cdc8bb6046f10a7f65f682
+  - location: com/Interop.TaskScheduler.dll
+    committed:
+      tlbimp: 'tlbimp C:\Windows\System32\taskschd.dll /namespace:TaskScheduler'
+    license: none
+    author: Microsoft (tlbimp-generated)
+  - location: com/Interop.IWshRuntimeLibrary.dll
+    committed:
+      tlbimp: 'tlbimp C:\Windows\System32\wshom.ocx /namespace:IWshRuntimeLibrary'
+    license: none
+    author: Microsoft (tlbimp-generated)
