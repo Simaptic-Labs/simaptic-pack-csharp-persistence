@@ -113,5 +113,19 @@ csharp:
         - Net40
       ReferenceAssemblies: []
       EmbeddedResources: []
-  ReferenceAssemblies: []
+  ReferenceAssemblies:
+    - Name: Interop.TaskScheduler
+      Location: com/Interop.TaskScheduler.dll
+      Source:
+        Committed:
+          Tlbimp: 'tlbimp C:\Windows\System32\taskschd.dll /namespace:TaskScheduler'
+      Sha256: d8ba61f4a59945e97ebbd48735d0fe55120b5c9b9558b679839480de7371c314
+      Deploy: EmbedInterop
+    - Name: Interop.IWshRuntimeLibrary
+      Location: com/Interop.IWshRuntimeLibrary.dll
+      Source:
+        Committed:
+          Tlbimp: 'tlbimp C:\Windows\System32\wshom.ocx /namespace:IWshRuntimeLibrary'
+      Sha256: b467952ca4353f27b374419ad3a249f194efe447a5cdc8bb6046f10a7f65f682
+      Deploy: EmbedInterop
   EmbeddedResources: []
