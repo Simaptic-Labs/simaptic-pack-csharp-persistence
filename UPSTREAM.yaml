@@ -19,6 +19,14 @@ sources:
     license: GPL-3.0
     path: SharpStay
     repo: https://github.com/0xthirteen/SharpStay
+  SharpSuccessor:
+    author: IceMoonHSV (original deleted; fork used)
+    commit: 9c56effcd9fc87e01cc57d56bf97cfc1d91f4d3c
+    differs: []
+    excluded: []
+    license: unspecified — verify before release
+    path: SharpSuccessor
+    repo: https://github.com/logangoins/SharpSuccessor
   SharpDoor:
     author: infosecn1nja
     commit: b5a98dd4e3f74cf4653d78175e3e5398995ba27d
