@@ -1,0 +1,29 @@
+# Upstream provenance for vendored sources.
+# Each entry records the upstream repo, the commit the vendored copy matches,
+# the subdirectory in upstream, the license, and files that differ (empty = exact match).
+
+sources:
+  SharPersist:
+    author: Mandiant (Brett Hawkins)
+    commit: 01fb8bb22cdea29f6d0dce2fd28698f4edfffdb9
+    differs: []
+    excluded: []
+    license: Apache-2.0
+    path: ''
+    repo: https://github.com/mandiant/SharPersist
+  SharpStay:
+    author: 0xthirteen
+    commit: 27c20ad22a018bd966b0e1f4a35b2b7569d4b4e7
+    differs: []
+    excluded: []
+    license: GPL-3.0
+    path: SharpStay
+    repo: https://github.com/0xthirteen/SharpStay
+  SharpDoor:
+    author: infosecn1nja
+    commit: b5a98dd4e3f74cf4653d78175e3e5398995ba27d
+    differs: []
+    excluded: []
+    license: Apache-2.0
+    path: ''
+    repo: https://github.com/infosecn1nja/SharpDoor
