@@ -50,6 +50,8 @@ sources:
     differs:
       - Resources.Designer.cs (inlined strings, added ResourceManager shim)
       - directory structure flattened (Native/, V1/, V2/, Properties/ to root)
+      - EnumUtil.cs (moved from namespace System to Microsoft.Win32.TaskScheduler)
+      - TaskService.cs (added type anchors for extension classes)
     excluded: []
     license: MIT
     path: TaskService

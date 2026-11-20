@@ -74,6 +74,8 @@ namespace Microsoft.Win32.TaskScheduler
 	[ToolboxItem(true), Serializable]
 	public sealed partial class TaskService : Component, ISupportInitialize, System.Runtime.Serialization.ISerializable
 	{
+		// Anchor extension-method classes so the compiler's tree-shaker does not drop them.
+		private static readonly Type[] _extAnchors = { typeof(EnumUtil), typeof(System.Security.AccessControl.AccessControlExtension) };
 		internal static readonly bool LibraryIsV2 = Environment.OSVersion.Version.Major >= 6;
 		internal static readonly Guid PowerShellActionGuid = new("dab4c1e3-cd12-46f1-96fc-3981143c9bab");
 		private static Guid CLSID_Ctask = typeof(V1Interop.CTask).GUID;
