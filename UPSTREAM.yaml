@@ -3,6 +3,15 @@
 # the subdirectory in upstream, the license, and files that differ (empty = exact match).
 
 sources:
+  JetBrainsAnnotationsShim:
+    author: JetBrains (shim)
+    commit: 29e53500379b5dfead3e5839df8c0d87c03d1a65
+    differs:
+      - JetBrainsAnnotationsShim.cs
+    excluded: []
+    license: none
+    path: ''
+    repo: https://github.com/JetBrains/JetBrains.Annotations
   SharPersist:
     author: Mandiant (Brett Hawkins)
     commit: 01fb8bb22cdea29f6d0dce2fd28698f4edfffdb9
@@ -24,7 +33,7 @@ sources:
     commit: 9c56effcd9fc87e01cc57d56bf97cfc1d91f4d3c
     differs: []
     excluded: []
-    license: unspecified — verify before release
+    license: none
     path: SharpSuccessor
     repo: https://github.com/logangoins/SharpSuccessor
   SharpDoor:

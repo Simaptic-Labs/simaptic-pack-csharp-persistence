@@ -34,7 +34,7 @@ options:
 csharp:
   UnsafeCompile: false
   CompatibleDotNetVersions:
-    - Net40
+    - Net47
   Code: |
     using System;
     using System.IO;
@@ -114,7 +114,7 @@ csharp:
       Location: SharPersist\
       Language: CSharp
       CompatibleDotNetVersions:
-        - Net40
+        - Net47
       ReferenceAssemblies: []
       EmbeddedResources: []
     - Name: TaskSchedulerEditor
@@ -124,7 +124,15 @@ csharp:
       Location: TaskSchedulerEditor\
       Language: CSharp
       CompatibleDotNetVersions:
-        - Net40
+        - Net47
+      ReferenceAssemblies: []
+      EmbeddedResources: []
+    - Name: JetBrainsAnnotationsShim
+      Description: Minimal JetBrains.Annotations stub attributes.
+      Location: JetBrainsAnnotationsShim\
+      Language: CSharp
+      CompatibleDotNetVersions:
+        - Net47
       ReferenceAssemblies: []
       EmbeddedResources: []
   ReferenceAssemblies: []

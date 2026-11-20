@@ -1,0 +1,12 @@
+JetBrainsAnnotationsShim — Minimal JetBrains.Annotations facade for Empire module compilation.
+
+This is NOT the real JetBrains.Annotations library. It provides empty
+attribute stubs (NotNull, CanBeNull, PublicAPI, ContractAnnotation,
+StringFormatMethod, InvokerParameterName) so that code annotated with
+JetBrains attributes compiles without the NuGet package.
+
+The real JetBrains.Annotations package is MIT-licensed and maintained at:
+  https://github.com/JetBrains/JetBrains.Annotations
+
+This shim was written for the BC-SECURITY Empire pack system where
+vendoring NuGet dependencies as source is the standard pattern.
