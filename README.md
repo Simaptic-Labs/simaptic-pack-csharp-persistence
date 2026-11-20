@@ -23,4 +23,12 @@ exact upstream commit. See `UPSTREAM.yaml` for full provenance details.
 | `pack/module_source/csharp/SharpStay` | [0xthirteen/SharpStay](https://github.com/0xthirteen/SharpStay) | [`27c20ad`](https://github.com/0xthirteen/SharpStay/tree/27c20ad22a018bd966b0e1f4a35b2b7569d4b4e7) | GPL-3.0 |
 | `pack/module_source/csharp/SharpSuccessor` | [logangoins/SharpSuccessor](https://github.com/logangoins/SharpSuccessor) | [`9c56eff`](https://github.com/logangoins/SharpSuccessor/tree/9c56effcd9fc87e01cc57d56bf97cfc1d91f4d3c) | none |
 | `pack/module_source/csharp/TaskSchedulerEditor` | [dahall/taskscheduler](https://github.com/dahall/taskscheduler) | [`147fcc6`](https://github.com/dahall/taskscheduler/tree/147fcc67ed2ad8ef0b42ace136d1b67df9e38d3a) | MIT |
+
+### Reference assemblies
+
+| Assembly | Source | License | Author |
+|---|---|---|---|
+| `com/Interop.IWshRuntimeLibrary.dll` | tlbimp `tlbimp C:\Windows\System32\wshom.ocx /namespace:IWshRuntimeLibrary` | none | Microsoft (tlbimp-generated) |
+| `com/Interop.TaskScheduler.dll` | tlbimp `tlbimp C:\Windows\System32\taskschd.dll /namespace:TaskScheduler` | none | Microsoft (tlbimp-generated) |
+
 <!-- sources:end -->
