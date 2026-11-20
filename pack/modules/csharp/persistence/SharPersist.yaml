@@ -117,5 +117,15 @@ csharp:
         - Net40
       ReferenceAssemblies: []
       EmbeddedResources: []
+    - Name: TaskSchedulerEditor
+      Description: >-
+        Managed wrapper for the Windows Task Scheduler COM API
+        (dahall/taskscheduler, MIT).
+      Location: TaskSchedulerEditor\
+      Language: CSharp
+      CompatibleDotNetVersions:
+        - Net40
+      ReferenceAssemblies: []
+      EmbeddedResources: []
   ReferenceAssemblies: []
   EmbeddedResources: []

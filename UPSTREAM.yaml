@@ -35,3 +35,12 @@ sources:
     license: Apache-2.0
     path: ''
     repo: https://github.com/infosecn1nja/SharpDoor
+  TaskSchedulerEditor:
+    author: David Hall (dahall)
+    commit: 147fcc67ed2ad8ef0b42ace136d1b67df9e38d3a
+    differs:
+      - Properties/Resources.Designer.cs
+    excluded: []
+    license: MIT
+    path: TaskService
+    repo: https://github.com/dahall/taskscheduler
