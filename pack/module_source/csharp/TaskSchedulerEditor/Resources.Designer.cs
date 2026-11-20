@@ -5,11 +5,20 @@
 
 namespace Microsoft.Win32.TaskScheduler.Properties {
     using System;
+    using System.Reflection;
 
     [global::System.CodeDom.Compiler.GeneratedCodeAttribute("InlineResGen", "1.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     internal class Resources {
+        internal static InlineResourceManager ResourceManager { get; } = new InlineResourceManager();
+
+        internal class InlineResourceManager {
+            public string GetString(string name) {
+                var prop = typeof(Resources).GetProperty(name, BindingFlags.Static | BindingFlags.NonPublic);
+                return prop != null ? (string)prop.GetValue(null) : name;
+            }
+        }
         internal static string ActionTypeComHandler { get { return "Call a COM object"; } }
         internal static string ActionTypeExecute { get { return "Start a program"; } }
         internal static string ActionTypeSendEmail { get { return "Send an e-mail"; } }

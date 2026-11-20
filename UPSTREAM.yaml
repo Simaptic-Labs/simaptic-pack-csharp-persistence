@@ -48,7 +48,8 @@ sources:
     author: David Hall (dahall)
     commit: 147fcc67ed2ad8ef0b42ace136d1b67df9e38d3a
     differs:
-      - Properties/Resources.Designer.cs
+      - Resources.Designer.cs (inlined strings, added ResourceManager shim)
+      - directory structure flattened (Native/, V1/, V2/, Properties/ to root)
     excluded: []
     license: MIT
     path: TaskService
