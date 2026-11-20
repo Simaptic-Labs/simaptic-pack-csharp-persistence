@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using JetBrains.Annotations;
 
 namespace Microsoft.Win32.TaskScheduler
 {
@@ -49,7 +48,7 @@ namespace Microsoft.Win32.TaskScheduler
 		/// as "1,4,7,10,13,16,19,22,25,28".
 		/// </para>
 		/// </remarks>
-		public static Trigger[] FromCronFormat([NotNull] string cronString)
+		public static Trigger[] FromCronFormat( string cronString)
 		{
 			var cron = CronExpression.Parse(cronString);
 			System.Diagnostics.Debug.WriteLine($"{cronString}=M:{cron.Minutes}; H:{cron.Hours}; D:{cron.Days}; M:{cron.Months}; W:{cron.DOW}");

@@ -4,19 +4,18 @@ using System.ComponentModel.Design;
 using System.Diagnostics.Eventing.Reader;
 using System.IO;
 using System.Security;
-using JetBrains.Annotations;
 
 namespace Microsoft.Win32.TaskScheduler
 {
 	/// <summary>
 	/// Information about the task event.
 	/// </summary>
-	[PublicAPI]
+	
 	public class TaskEventArgs : EventArgs
 	{
 		private readonly TaskService taskService;
 
-		internal TaskEventArgs([NotNull] TaskEvent evt, TaskService ts = null)
+		internal TaskEventArgs( TaskEvent evt, TaskService ts = null)
 		{
 			TaskEvent = evt;
 			TaskPath = evt.TaskPath;
@@ -40,7 +39,7 @@ namespace Microsoft.Win32.TaskScheduler
 		/// <value>
 		/// The TaskEvent.
 		/// </value>
-		[NotNull]
+		
 		public TaskEvent TaskEvent { get; }
 
 		/// <summary>
@@ -159,7 +158,7 @@ namespace Microsoft.Win32.TaskScheduler
 	[Designer(typeof(Design.TaskEventWatcherDesigner))]
 #endif
 	[ToolboxItem(true), Serializable]
-	[PublicAPI]
+	
 	public class TaskEventWatcher : Component, ISupportInitialize
 	{
 		private const string root = "\\";
@@ -205,7 +204,7 @@ namespace Microsoft.Win32.TaskScheduler
 		/// </summary>
 		/// <param name="task">The task to watch.</param>
 		/// <exception cref="ArgumentNullException">Occurs if the <paramref name="task"/> is <c>null</c>.</exception>
-		public TaskEventWatcher([NotNull] Task task) : this(task?.TaskService)
+		public TaskEventWatcher( Task task) : this(task?.TaskService)
 		{
 			if (task == null)
 				throw new ArgumentNullException(nameof(task));
@@ -221,7 +220,7 @@ namespace Microsoft.Win32.TaskScheduler
 		/// <param name="taskFilter">The filter for task names using standard file system wildcards. Use "*" to include all tasks.</param>
 		/// <param name="includeSubfolders">if set to <c>true</c> include events from tasks subfolders.</param>
 		/// <exception cref="ArgumentNullException">Occurs if the <paramref name="taskFolder"/> is <c>null</c>.</exception>
-		public TaskEventWatcher([NotNull] TaskFolder taskFolder, string taskFilter = "*", bool includeSubfolders = false) : this(taskFolder?.TaskService)
+		public TaskEventWatcher( TaskFolder taskFolder, string taskFilter = "*", bool includeSubfolders = false) : this(taskFolder?.TaskService)
 		{
 			if (taskFolder == null)
 				throw new ArgumentNullException(nameof(taskFolder));
@@ -547,7 +546,7 @@ namespace Microsoft.Win32.TaskScheduler
 				h(sender, e);
 		}
 
-		private void InitTask([NotNull] Task task)
+		private void InitTask( Task task)
 		{
 			Filter.TaskName = task.Name;
 			Folder = task.Folder.Path;
@@ -714,7 +713,7 @@ namespace Microsoft.Win32.TaskScheduler
 		/// Holds filter information for a <see cref="TaskEventWatcher"/>.
 		/// </summary>
 		[TypeConverter(typeof(ExpandableObjectConverter)), Serializable]
-		[PublicAPI]
+		
 		public class EventFilter
 		{
 			private string filter = star;
@@ -722,7 +721,7 @@ namespace Microsoft.Win32.TaskScheduler
 			private int[] levels;
 			private readonly TaskEventWatcher parent;
 
-			internal EventFilter([NotNull] TaskEventWatcher parent)
+			internal EventFilter( TaskEventWatcher parent)
 			{
 				this.parent = parent;
 			}

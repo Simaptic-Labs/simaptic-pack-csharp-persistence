@@ -3,7 +3,6 @@ using System.Collections;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
-using JetBrains.Annotations;
 
 namespace Microsoft.Win32.TaskScheduler.V2Interop
 {
@@ -30,7 +29,7 @@ namespace Microsoft.Win32.TaskScheduler.V2Interop
 		string XmlText { [return: MarshalAs(UnmanagedType.BStr)] get; [param: In, MarshalAs(UnmanagedType.BStr)] set; }
 		[return: MarshalAs(UnmanagedType.Interface)]
 		IAction Create([In] TaskActionType Type);
-		void Remove([In, MarshalAs(UnmanagedType.Struct)][NotNull] object index);
+		void Remove([In, MarshalAs(UnmanagedType.Struct)] object index);
 		void Clear();
 		string Context { [return: MarshalAs(UnmanagedType.BStr)] get; [param: In, MarshalAs(UnmanagedType.BStr)] set; }
 	}
@@ -361,14 +360,14 @@ namespace Microsoft.Win32.TaskScheduler.V2Interop
 		ITaskFolder CreateFolder([In, MarshalAs(UnmanagedType.BStr)] string subFolderName, [In, Optional, MarshalAs(UnmanagedType.Struct)] object sddl);
 		void DeleteFolder([MarshalAs(UnmanagedType.BStr)] string subFolderName, [In] int flags);
 		[return: MarshalAs(UnmanagedType.Interface)]
-		IRegisteredTask GetTask([MarshalAs(UnmanagedType.BStr)][NotNull] string Path);
+		IRegisteredTask GetTask([MarshalAs(UnmanagedType.BStr)] string Path);
 		[return: MarshalAs(UnmanagedType.Interface)]
 		IRegisteredTaskCollection GetTasks(int flags);
-		void DeleteTask([In, MarshalAs(UnmanagedType.BStr)][NotNull] string Name, [In] int flags);
+		void DeleteTask([In, MarshalAs(UnmanagedType.BStr)] string Name, [In] int flags);
 		[return: MarshalAs(UnmanagedType.Interface)]
-		IRegisteredTask RegisterTask([In, MarshalAs(UnmanagedType.BStr)][NotNull] string Path, [In, MarshalAs(UnmanagedType.BStr)][NotNull] string XmlText, [In] int flags, [In, MarshalAs(UnmanagedType.Struct)] object UserId, [In, MarshalAs(UnmanagedType.Struct)] object password, [In] TaskLogonType LogonType, [In, Optional, MarshalAs(UnmanagedType.Struct)] object sddl);
+		IRegisteredTask RegisterTask([In, MarshalAs(UnmanagedType.BStr)] string Path, [In, MarshalAs(UnmanagedType.BStr)] string XmlText, [In] int flags, [In, MarshalAs(UnmanagedType.Struct)] object UserId, [In, MarshalAs(UnmanagedType.Struct)] object password, [In] TaskLogonType LogonType, [In, Optional, MarshalAs(UnmanagedType.Struct)] object sddl);
 		[return: MarshalAs(UnmanagedType.Interface)]
-		IRegisteredTask RegisterTaskDefinition([In, MarshalAs(UnmanagedType.BStr)][NotNull] string Path, [In, MarshalAs(UnmanagedType.Interface)][NotNull] ITaskDefinition pDefinition, [In] int flags, [In, MarshalAs(UnmanagedType.Struct)] object UserId, [In, MarshalAs(UnmanagedType.Struct)] object password, [In] TaskLogonType LogonType, [In, Optional, MarshalAs(UnmanagedType.Struct)] object sddl);
+		IRegisteredTask RegisterTaskDefinition([In, MarshalAs(UnmanagedType.BStr)] string Path, [In, MarshalAs(UnmanagedType.Interface)] ITaskDefinition pDefinition, [In] int flags, [In, MarshalAs(UnmanagedType.Struct)] object UserId, [In, MarshalAs(UnmanagedType.Struct)] object password, [In] TaskLogonType LogonType, [In, Optional, MarshalAs(UnmanagedType.Struct)] object sddl);
 		[return: MarshalAs(UnmanagedType.BStr)]
 		string GetSecurityDescriptor(int securityInformation);
 		void SetSecurityDescriptor([In, MarshalAs(UnmanagedType.BStr)] string sddl, [In] int flags);
@@ -391,7 +390,7 @@ namespace Microsoft.Win32.TaskScheduler.V2Interop
 		[return: MarshalAs(UnmanagedType.Interface)]
 		IEnumerator GetEnumerator();
 		[return: MarshalAs(UnmanagedType.Interface)]
-		ITaskNamedValuePair Create([In, MarshalAs(UnmanagedType.BStr)][NotNull] string Name, [In, MarshalAs(UnmanagedType.BStr)] string Value);
+		ITaskNamedValuePair Create([In, MarshalAs(UnmanagedType.BStr)] string Name, [In, MarshalAs(UnmanagedType.BStr)] string Value);
 		void Remove([In] int index);
 		void Clear();
 	}
@@ -408,7 +407,7 @@ namespace Microsoft.Win32.TaskScheduler.V2Interop
 	{
 		[return: MarshalAs(UnmanagedType.Interface)]
 		[MethodImpl(MethodImplOptions.InternalCall, MethodCodeType = MethodCodeType.Runtime), DispId(1)]
-		ITaskFolder GetFolder([In, MarshalAs(UnmanagedType.BStr)][NotNull] string Path);
+		ITaskFolder GetFolder([In, MarshalAs(UnmanagedType.BStr)] string Path);
 		[return: MarshalAs(UnmanagedType.Interface)]
 		[MethodImpl(MethodImplOptions.InternalCall, MethodCodeType = MethodCodeType.Runtime), DispId(2)]
 		IRunningTaskCollection GetRunningTasks(int flags);

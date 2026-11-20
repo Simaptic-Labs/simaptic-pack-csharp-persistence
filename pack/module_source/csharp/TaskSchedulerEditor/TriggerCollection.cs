@@ -1,4 +1,3 @@
-﻿using JetBrains.Annotations;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -20,9 +19,9 @@ namespace Microsoft.Win32.TaskScheduler
 		private V1Interop.ITask v1Task;
 		private V2Interop.ITaskDefinition v2Def;
 
-		internal TriggerCollection([NotNull] V1Interop.ITask iTask) => v1Task = iTask;
+		internal TriggerCollection( V1Interop.ITask iTask) => v1Task = iTask;
 
-		internal TriggerCollection([NotNull] V2Interop.ITaskDefinition iTaskDef)
+		internal TriggerCollection( V2Interop.ITaskDefinition iTaskDef)
 		{
 			v2Def = iTaskDef;
 			v2Coll = v2Def.Triggers;
@@ -55,7 +54,7 @@ namespace Microsoft.Win32.TaskScheduler
 		/// <exception cref="ArgumentOutOfRangeException"></exception>
 		/// <exception cref="NullReferenceException"></exception>
 		/// <exception cref="InvalidOperationException">Mismatching Id for trigger and lookup.</exception>
-		public Trigger this[[NotNull] string triggerId]
+		public Trigger this[ string triggerId]
 		{
 			get
 			{
@@ -137,7 +136,7 @@ namespace Microsoft.Win32.TaskScheduler
 		/// Add an unbound <see cref="Trigger"/> to the task. </summary> <param name="unboundTrigger"><see cref="Trigger"/> derivative to
 		/// add to the task.</param> <returns>Bound trigger.</returns> <exception cref="System.ArgumentNullException"><c>unboundTrigger</c>
 		/// is <c>null</c>.</exception>
-		public Trigger Add([NotNull] Trigger unboundTrigger)
+		public Trigger Add( Trigger unboundTrigger)
 		{
 			if (unboundTrigger == null)
 				throw new ArgumentNullException(nameof(unboundTrigger));
@@ -153,7 +152,7 @@ namespace Microsoft.Win32.TaskScheduler
 		/// <param name="unboundTrigger"><see cref="Trigger"/> derivative to add to the task.</param>
 		/// <returns>Bound trigger.</returns>
 		/// <exception cref="ArgumentNullException"><c>unboundTrigger</c> is <c>null</c>.</exception>
-		public TTrigger Add<TTrigger>([NotNull] TTrigger unboundTrigger) where TTrigger : Trigger
+		public TTrigger Add<TTrigger>( TTrigger unboundTrigger) where TTrigger : Trigger
 		{
 			if (unboundTrigger == null)
 				throw new ArgumentNullException(nameof(unboundTrigger));
@@ -184,7 +183,7 @@ namespace Microsoft.Win32.TaskScheduler
 		/// cannot contain <c>null</c> elements.
 		/// </param>
 		/// <exception cref="ArgumentNullException"><paramref name="triggers"/> is <c>null</c>.</exception>
-		public void AddRange([NotNull] IEnumerable<Trigger> triggers)
+		public void AddRange( IEnumerable<Trigger> triggers)
 		{
 			if (triggers == null)
 				throw new ArgumentNullException(nameof(triggers));
@@ -218,7 +217,7 @@ namespace Microsoft.Win32.TaskScheduler
 		/// <summary>Determines whether the <see cref="ICollection{T}"/> contains a specific value.</summary>
 		/// <param name="item">The object to locate in the <see cref="ICollection{T}"/>.</param>
 		/// <returns>true if <paramref name="item"/> is found in the <see cref="ICollection{T}"/>; otherwise, false.</returns>
-		public bool Contains([NotNull] Trigger item) => Find(a => a.Equals(item)) != null;
+		public bool Contains( Trigger item) => Find(a => a.Equals(item)) != null;
 
 		/// <summary>Determines whether the specified trigger type is contained in this collection.</summary>
 		/// <param name="triggerType">Type of the trigger.</param>
@@ -286,7 +285,7 @@ namespace Microsoft.Win32.TaskScheduler
 		/// <returns>
 		/// The first <see cref="Trigger"/> that matches the conditions defined by the specified predicate, if found; otherwise, <c>null</c>.
 		/// </returns>
-		public Trigger Find([NotNull] Predicate<Trigger> match)
+		public Trigger Find( Predicate<Trigger> match)
 		{
 			if (match == null)
 				throw new ArgumentNullException(nameof(match));
@@ -305,7 +304,7 @@ namespace Microsoft.Win32.TaskScheduler
 		/// <returns>
 		/// The zero-based index of the first occurrence of an element that matches the conditions defined by match, if found; otherwise, –1.
 		/// </returns>
-		public int FindIndexOf(int startIndex, int count, [NotNull] Predicate<Trigger> match)
+		public int FindIndexOf(int startIndex, int count,  Predicate<Trigger> match)
 		{
 			if (startIndex < 0 || startIndex >= Count)
 				throw new ArgumentOutOfRangeException(nameof(startIndex));
@@ -326,7 +325,7 @@ namespace Microsoft.Win32.TaskScheduler
 		/// <returns>
 		/// The zero-based index of the first occurrence of an element that matches the conditions defined by match, if found; otherwise, –1.
 		/// </returns>
-		public int FindIndexOf([NotNull] Predicate<Trigger> match) => FindIndexOf(0, Count, match);
+		public int FindIndexOf( Predicate<Trigger> match) => FindIndexOf(0, Count, match);
 
 		/// <summary>Gets the collection enumerator for this collection.</summary>
 		/// <returns>The <see cref="IEnumerator{T}"/> for this collection.</returns>
@@ -340,12 +339,12 @@ namespace Microsoft.Win32.TaskScheduler
 		/// <summary>Determines the index of a specific item in the <see cref="IList{T}"/>.</summary>
 		/// <param name="item">The object to locate in the <see cref="IList{T}"/>.</param>
 		/// <returns>The index of <paramref name="item"/> if found in the list; otherwise, -1.</returns>
-		public int IndexOf([NotNull] Trigger item) => FindIndexOf(a => a.Equals(item));
+		public int IndexOf( Trigger item) => FindIndexOf(a => a.Equals(item));
 
 		/// <summary>Determines the index of a specific item in the <see cref="IList{T}"/>.</summary>
 		/// <param name="triggerId">The id ( <see cref="Trigger.Id"/>) of the trigger to be retrieved.</param>
 		/// <returns>The index of <paramref name="triggerId"/> if found in the list; otherwise, -1.</returns>
-		public int IndexOf([NotNull] string triggerId)
+		public int IndexOf( string triggerId)
 		{
 			if (string.IsNullOrEmpty(triggerId))
 				throw new ArgumentNullException(triggerId);
@@ -355,7 +354,7 @@ namespace Microsoft.Win32.TaskScheduler
 		/// <summary>Inserts an trigger at the specified index.</summary>
 		/// <param name="index">The zero-based index at which trigger should be inserted.</param>
 		/// <param name="trigger">The trigger to insert into the list.</param>
-		public void Insert(int index, [NotNull] Trigger trigger)
+		public void Insert(int index,  Trigger trigger)
 		{
 			if (trigger == null)
 				throw new ArgumentNullException(nameof(trigger));
@@ -377,7 +376,7 @@ namespace Microsoft.Win32.TaskScheduler
 		/// true if <paramref name="item"/> was successfully removed from the <see cref="ICollection{T}"/>; otherwise, false. This method
 		/// also returns false if <paramref name="item"/> is not found in the original <see cref="ICollection{T}"/>.
 		/// </returns>
-		public bool Remove([NotNull] Trigger item)
+		public bool Remove( Trigger item)
 		{
 			var idx = IndexOf(item);
 			if (idx != -1)

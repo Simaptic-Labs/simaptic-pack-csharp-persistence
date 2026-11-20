@@ -1,4 +1,3 @@
-﻿using JetBrains.Annotations;
 using Microsoft.Win32.TaskScheduler.V1Interop;
 using Microsoft.Win32.TaskScheduler.V2Interop;
 using System;
@@ -597,15 +596,15 @@ namespace Microsoft.Win32.TaskScheduler
 	/// Specifies how the Task Scheduler performs tasks when the computer is in an idle condition. For information about idle conditions,
 	/// see Task Idle Conditions.
 	/// </summary>
-	[PublicAPI]
+	
 	public sealed class IdleSettings : IDisposable, INotifyPropertyChanged
 	{
 		private readonly IIdleSettings v2Settings;
 		private ITask v1Task;
 
-		internal IdleSettings([NotNull] IIdleSettings iSettings) => v2Settings = iSettings;
+		internal IdleSettings( IIdleSettings iSettings) => v2Settings = iSettings;
 
-		internal IdleSettings([NotNull] ITask iTask) => v1Task = iTask;
+		internal IdleSettings( ITask iTask) => v1Task = iTask;
 
 		/// <summary>Occurs when a property value changes.</summary>
 		public event PropertyChangedEventHandler PropertyChanged;
@@ -738,13 +737,13 @@ namespace Microsoft.Win32.TaskScheduler
 
 	/// <summary>Specifies the task settings the Task scheduler will use to start task during Automatic maintenance.</summary>
 	[XmlType(IncludeInSchema = false)]
-	[PublicAPI]
+	
 	public sealed class MaintenanceSettings : IDisposable, INotifyPropertyChanged
 	{
 		private readonly ITaskSettings3 iSettings;
 		private IMaintenanceSettings iMaintSettings;
 
-		internal MaintenanceSettings([CanBeNull] ITaskSettings3 iSettings3)
+		internal MaintenanceSettings( ITaskSettings3 iSettings3)
 		{
 			iSettings = iSettings3;
 			if (iSettings3 != null)
@@ -848,12 +847,12 @@ namespace Microsoft.Win32.TaskScheduler
 
 	/// <summary>Provides the settings that the Task Scheduler service uses to obtain a network profile.</summary>
 	[XmlType(IncludeInSchema = false)]
-	[PublicAPI]
+	
 	public sealed class NetworkSettings : IDisposable, INotifyPropertyChanged
 	{
 		private readonly INetworkSettings v2Settings;
 
-		internal NetworkSettings([CanBeNull] INetworkSettings iSettings) => v2Settings = iSettings;
+		internal NetworkSettings( INetworkSettings iSettings) => v2Settings = iSettings;
 
 		/// <summary>Occurs when a property value changes.</summary>
 		public event PropertyChangedEventHandler PropertyChanged;
@@ -921,15 +920,15 @@ namespace Microsoft.Win32.TaskScheduler
 
 	/// <summary>Provides the methods to get information from and control a running task.</summary>
 	[XmlType(IncludeInSchema = false)]
-	[PublicAPI]
+	
 	public sealed class RunningTask : Task
 	{
 		private readonly IRunningTask v2RunningTask;
 
-		internal RunningTask([NotNull] TaskService svc, [NotNull] IRegisteredTask iTask, [NotNull] IRunningTask iRunningTask)
+		internal RunningTask( TaskService svc,  IRegisteredTask iTask,  IRunningTask iRunningTask)
 			: base(svc, iTask) => v2RunningTask = iRunningTask;
 
-		internal RunningTask([NotNull] TaskService svc, [NotNull] ITask iTask)
+		internal RunningTask( TaskService svc,  ITask iTask)
 			: base(svc, iTask)
 		{
 		}
@@ -979,7 +978,7 @@ namespace Microsoft.Win32.TaskScheduler
 	/// that are used to register the task, and the properties that describe the task.
 	/// </summary>
 	[XmlType(IncludeInSchema = false)]
-	[PublicAPI]
+	
 	public class Task : IDisposable, IComparable, IComparable<Task>, INotifyPropertyChanged
 	{
 		internal const AccessControlSections defaultAccessControlSections = AccessControlSections.Owner | AccessControlSections.Group | AccessControlSections.Access;
@@ -991,14 +990,14 @@ namespace Microsoft.Win32.TaskScheduler
 		private readonly IRegisteredTask v2Task;
 		private TaskDefinition myTD;
 
-		internal Task([NotNull] TaskService svc, [NotNull] ITask iTask)
+		internal Task( TaskService svc,  ITask iTask)
 		{
 			TaskService = svc;
 			v1Task = iTask;
 			ReadOnly = false;
 		}
 
-		internal Task([NotNull] TaskService svc, [NotNull] IRegisteredTask iTask, ITaskDefinition iDef = null)
+		internal Task( TaskService svc,  IRegisteredTask iTask, ITaskDefinition iDef = null)
 		{
 			TaskService = svc;
 			v2Task = iTask;
@@ -1011,7 +1010,7 @@ namespace Microsoft.Win32.TaskScheduler
 		public event PropertyChangedEventHandler PropertyChanged;
 
 		/// <summary>Gets the definition of the task.</summary>
-		[NotNull]
+		
 		public TaskDefinition Definition => myTD ??= v2Task != null ? new TaskDefinition(GetV2Definition(TaskService, v2Task, true)) : new TaskDefinition(v1Task, Name);
 
 		/// <summary>Gets or sets a Boolean value that indicates if the registered task is enabled.</summary>
@@ -1037,7 +1036,7 @@ namespace Microsoft.Win32.TaskScheduler
 
 		/// <summary>Gets an instance of the parent folder.</summary>
 		/// <value>A <see cref="TaskFolder"/> object representing the parent folder of this task.</value>
-		[NotNull]
+		
 		public TaskFolder Folder
 		{
 			get
@@ -1181,7 +1180,7 @@ namespace Microsoft.Win32.TaskScheduler
 		public TaskService TaskService { get; }
 
 		/// <summary>Gets the name of the registered task.</summary>
-		[NotNull]
+		
 		public string Name => v2Task != null ? v2Task.Name : System.IO.Path.GetFileNameWithoutExtension(GetV1Path(v1Task));
 
 		/// <summary>Gets the number of times the registered task has missed a scheduled run.</summary>
@@ -1189,7 +1188,7 @@ namespace Microsoft.Win32.TaskScheduler
 		public int NumberOfMissedRuns => v2Task?.NumberOfMissedRuns ?? throw new NotV1SupportedException();
 
 		/// <summary>Gets the path to where the registered task is stored.</summary>
-		[NotNull]
+		
 		public string Path => v2Task != null ? v2Task.Path : "\\" + Name;
 
 		/// <summary>Gets the XML-formatted registration information for the registered task.</summary>
@@ -1213,7 +1212,7 @@ namespace Microsoft.Win32.TaskScheduler
 
 		/// <summary>Exports the task to the specified file in XML.</summary>
 		/// <param name="outputFileName">Name of the output file.</param>
-		public void Export([NotNull] string outputFileName) => File.WriteAllText(outputFileName, Xml, Encoding.Unicode);
+		public void Export( string outputFileName) => File.WriteAllText(outputFileName, Xml, Encoding.Unicode);
 
 		/// <summary>
 		/// Gets a <see cref="TaskSecurity"/> object that encapsulates the specified type of access control list (ACL) entries for the task
@@ -1236,7 +1235,7 @@ namespace Microsoft.Win32.TaskScheduler
 		/// <summary>Gets all instances of the currently running registered task.</summary>
 		/// <returns>A <see cref="RunningTaskCollection"/> with all instances of current task.</returns>
 		/// <exception cref="NotV1SupportedException">Not supported under Task Scheduler 1.0.</exception>
-		[NotNull, ItemNotNull]
+		
 		public RunningTaskCollection GetInstances() => v2Task != null
 			? new RunningTaskCollection(TaskService, v2Task.GetInstances(0))
 			: throw new NotV1SupportedException();
@@ -1265,7 +1264,7 @@ namespace Microsoft.Win32.TaskScheduler
 		/// <param name="end">The ending time for the query.</param>
 		/// <param name="count">The requested number of runs. A value of 0 will return all times requested.</param>
 		/// <returns>The scheduled times that the task will run.</returns>
-		[NotNull]
+		
 		public DateTime[] GetRunTimes(DateTime start, DateTime end, uint count = 0)
 		{
 			const ushort TASK_MAX_RUN_TIMES = 1440;
@@ -1459,13 +1458,13 @@ namespace Microsoft.Win32.TaskScheduler
 		///]]>
 		/// </code>
 		/// </example>
-		public void SetAccessControl([NotNull] TaskSecurity taskSecurity) => taskSecurity.Persist(this);
+		public void SetAccessControl( TaskSecurity taskSecurity) => taskSecurity.Persist(this);
 
 		/// <summary>Sets the security descriptor for the task. Not available to Task Scheduler 1.0.</summary>
 		/// <param name="sddlForm">The security descriptor for the task.</param>
 		/// <param name="options">Flags that specify how to set the security descriptor.</param>
 		/// <exception cref="NotV1SupportedException">Not supported under Task Scheduler 1.0.</exception>
-		public void SetSecurityDescriptorSddlForm([NotNull] string sddlForm, TaskSetSecurityOptions options = TaskSetSecurityOptions.None)
+		public void SetSecurityDescriptorSddlForm( string sddlForm, TaskSetSecurityOptions options = TaskSetSecurityOptions.None)
 		{
 			if (v2Task != null)
 				v2Task.SetSecurityDescriptor(sddlForm, (int)options);
@@ -1533,7 +1532,7 @@ namespace Microsoft.Win32.TaskScheduler
 
 		internal static int GetOSLibraryMinorVersion() => TaskService.LibraryVersion.Minor;
 
-		[NotNull]
+		
 		internal static string GetV1Path(ITask v1Task)
 		{
 			var iFile = (IPersistFile)v1Task;
@@ -1768,7 +1767,7 @@ namespace Microsoft.Win32.TaskScheduler
 	}
 
 	/// <summary>Contains information about the compatibility of the current configuration with a specified version.</summary>
-	[PublicAPI]
+	
 	public class TaskCompatibilityEntry
 	{
 		internal TaskCompatibilityEntry(TaskCompatibility comp, string prop, string reason)
@@ -1794,7 +1793,7 @@ namespace Microsoft.Win32.TaskScheduler
 	/// <summary>Defines all the components of a task, such as the task settings, triggers, actions, and registration information.</summary>
 	[XmlRoot("Task", Namespace = tns, IsNullable = false)]
 	[XmlSchemaProvider("GetV1SchemaFile")]
-	[PublicAPI, Serializable]
+	[Serializable]
 	public sealed class TaskDefinition : IDisposable, IXmlSerializable, INotifyPropertyChanged
 	{
 		internal const string tns = "http://schemas.microsoft.com/windows/2004/02/mit/task";
@@ -1809,13 +1808,13 @@ namespace Microsoft.Win32.TaskScheduler
 		private TaskSettings settings;
 		private TriggerCollection triggers;
 
-		internal TaskDefinition([NotNull] ITask iTask, string name)
+		internal TaskDefinition( ITask iTask, string name)
 		{
 			v1Task = iTask;
 			v1Name = name;
 		}
 
-		internal TaskDefinition([NotNull] ITaskDefinition iDef) => v2Def = iDef;
+		internal TaskDefinition( ITaskDefinition iDef) => v2Def = iDef;
 
 		/// <summary>Occurs when a property value changes.</summary>
 		public event PropertyChangedEventHandler PropertyChanged;
@@ -1826,7 +1825,7 @@ namespace Microsoft.Win32.TaskScheduler
 		[XmlArrayItem(ElementName = "ComHandler", IsNullable = true, Type = typeof(ComHandlerAction))]
 		[XmlArrayItem(ElementName = "SendEmail", IsNullable = true, Type = typeof(EmailAction))]
 		[XmlArray]
-		[NotNull, ItemNotNull]
+		
 		public ActionCollection Actions => actions ??= v2Def != null ? new ActionCollection(v2Def) : new ActionCollection(v1Task);
 
 		/// <summary>
@@ -1843,7 +1842,7 @@ namespace Microsoft.Win32.TaskScheduler
 		/// if SetWorkItemData is used.
 		/// </para>
 		/// </remarks>
-		[CanBeNull]
+		
 		public string Data
 		{
 			get => v2Def != null ? v2Def.Data : v1Task.GetDataItem(nameof(Data));
@@ -1868,7 +1867,7 @@ namespace Microsoft.Win32.TaskScheduler
 		[XmlArrayItem(ElementName = "LogonTrigger", IsNullable = true, Type = typeof(LogonTrigger))]
 		[XmlArrayItem(ElementName = "TimeTrigger", IsNullable = true, Type = typeof(TimeTrigger))]
 		[XmlArray]
-		[NotNull, ItemNotNull]
+		
 		public TriggerCollection Triggers => triggers ??= v2Def != null ? new TriggerCollection(v2Def) : new TriggerCollection(v1Task);
 
 		/// <summary>Gets or sets the XML-formatted definition of the task.</summary>
@@ -1887,7 +1886,7 @@ namespace Microsoft.Win32.TaskScheduler
 		}
 
 		/// <summary>Gets the principal for the task that provides the security credentials for the task.</summary>
-		[NotNull]
+		
 		public TaskPrincipal Principal => principal ??= v2Def != null ? new TaskPrincipal(v2Def.Principal, () => XmlText) : new TaskPrincipal(v1Task);
 
 		/// <summary>
@@ -1897,13 +1896,13 @@ namespace Microsoft.Win32.TaskScheduler
 		public TaskRegistrationInfo RegistrationInfo => regInfo ??= v2Def != null ? new TaskRegistrationInfo(v2Def.RegistrationInfo) : new TaskRegistrationInfo(v1Task);
 
 		/// <summary>Gets the settings that define how the Task Scheduler service performs the task.</summary>
-		[NotNull]
+		
 		public TaskSettings Settings => settings ??= v2Def != null ? new TaskSettings(v2Def.Settings) : new TaskSettings(v1Task);
 
 		/// <summary>Gets the XML Schema file for V1 tasks.</summary>
 		/// <param name="xs">The <see cref="System.Xml.Schema.XmlSchemaSet"/> for V1 tasks.</param>
 		/// <returns>An object containing the XML Schema for V1 tasks.</returns>
-		public static XmlSchemaComplexType GetV1SchemaFile([NotNull] XmlSchemaSet xs)
+		public static XmlSchemaComplexType GetV1SchemaFile( XmlSchemaSet xs)
 		{
 			XmlSchema schema;
 			using (var xsdFile = Assembly.GetAssembly(typeof(TaskDefinition)).GetManifestResourceStream("Microsoft.Win32.TaskScheduler.V1.TaskSchedulerV1Schema.xsd"))
@@ -2315,7 +2314,7 @@ namespace Microsoft.Win32.TaskScheduler
 	/// td.Principal.LogonType = TaskLogonType.ServiceAccount;</code>
 	/// </example>
 	[XmlRoot("Principals", Namespace = TaskDefinition.tns, IsNullable = true)]
-	[PublicAPI]
+	
 	public sealed class TaskPrincipal : IDisposable, IXmlSerializable, INotifyPropertyChanged
 	{
 		private const string localSystemAcct = "SYSTEM";
@@ -2326,7 +2325,7 @@ namespace Microsoft.Win32.TaskScheduler
 		private string v1CachedAcctInfo;
 		private ITask v1Task;
 
-		internal TaskPrincipal([NotNull] IPrincipal iPrincipal, Func<string> defXml)
+		internal TaskPrincipal( IPrincipal iPrincipal, Func<string> defXml)
 		{
 			xmlFunc = defXml;
 			v2Principal = iPrincipal;
@@ -2334,7 +2333,7 @@ namespace Microsoft.Win32.TaskScheduler
 			catch { }
 		}
 
-		internal TaskPrincipal([NotNull] ITask iTask) => v1Task = iTask;
+		internal TaskPrincipal( ITask iTask) => v1Task = iTask;
 
 		/// <summary>Occurs when a property value changes.</summary>
 		public event PropertyChangedEventHandler PropertyChanged;
@@ -2636,7 +2635,7 @@ namespace Microsoft.Win32.TaskScheduler
 	/// List of security credentials for a principal under version 1.3 of the Task Scheduler. These security credentials define the security
 	/// context for the tasks that are associated with the principal.
 	/// </summary>
-	[PublicAPI]
+	
 	public sealed class TaskPrincipalPrivileges : IList<TaskPrincipalPrivilege>
 	{
 		private readonly IPrincipal2 v2Principal2;
@@ -2798,15 +2797,15 @@ namespace Microsoft.Win32.TaskScheduler
 	/// description of the task, the author of the task, the date the task is registered, and the security descriptor of the task.
 	/// </summary>
 	[XmlRoot("RegistrationInfo", Namespace = TaskDefinition.tns, IsNullable = true)]
-	[PublicAPI]
+	
 	public sealed class TaskRegistrationInfo : IDisposable, IXmlSerializable, INotifyPropertyChanged
 	{
 		private readonly IRegistrationInfo v2RegInfo;
 		private ITask v1Task;
 
-		internal TaskRegistrationInfo([NotNull] IRegistrationInfo iRegInfo) => v2RegInfo = iRegInfo;
+		internal TaskRegistrationInfo( IRegistrationInfo iRegInfo) => v2RegInfo = iRegInfo;
 
-		internal TaskRegistrationInfo([NotNull] ITask iTask) => v1Task = iTask;
+		internal TaskRegistrationInfo( ITask iTask) => v1Task = iTask;
 
 		/// <summary>Occurs when a property value changes.</summary>
 		public event PropertyChangedEventHandler PropertyChanged;
@@ -3048,7 +3047,7 @@ namespace Microsoft.Win32.TaskScheduler
 
 	/// <summary>Provides the settings that the Task Scheduler service uses to perform the task.</summary>
 	[XmlRoot("Settings", Namespace = TaskDefinition.tns, IsNullable = true)]
-	[PublicAPI]
+	
 	public sealed class TaskSettings : IDisposable, IXmlSerializable, INotifyPropertyChanged
 	{
 		private const uint InfiniteRunTimeV1 = 0xFFFFFFFF;
@@ -3061,7 +3060,7 @@ namespace Microsoft.Win32.TaskScheduler
 		private NetworkSettings networkSettings;
 		private ITask v1Task;
 
-		internal TaskSettings([NotNull] ITaskSettings iSettings)
+		internal TaskSettings( ITaskSettings iSettings)
 		{
 			v2Settings = iSettings;
 			try { if (Environment.OSVersion.Version >= new Version(6, 1)) v2Settings2 = (ITaskSettings2)v2Settings; }
@@ -3070,7 +3069,7 @@ namespace Microsoft.Win32.TaskScheduler
 			catch { }
 		}
 
-		internal TaskSettings([NotNull] ITask iTask) => v1Task = iTask;
+		internal TaskSettings( ITask iTask) => v1Task = iTask;
 
 		/// <summary>Occurs when a property value changes.</summary>
 		public event PropertyChangedEventHandler PropertyChanged;
@@ -3280,7 +3279,7 @@ namespace Microsoft.Win32.TaskScheduler
 
 		/// <summary>Gets or sets the information that the Task Scheduler uses during Automatic maintenance.</summary>
 		[XmlIgnore]
-		[NotNull]
+		
 		public MaintenanceSettings MaintenanceSettings => maintenanceSettings ??= new MaintenanceSettings(v2Settings3);
 
 		/// <summary>Gets or sets the policy that defines how the Task Scheduler handles multiple instances of the task.</summary>
@@ -3527,7 +3526,7 @@ namespace Microsoft.Win32.TaskScheduler
 		/// <summary>
 		/// Gets or sets the information that specifies how the Task Scheduler performs tasks when the computer is in an idle state.
 		/// </summary>
-		[NotNull]
+		
 		public IdleSettings IdleSettings => idleSettings ??= v2Settings != null ? new IdleSettings(v2Settings.IdleSettings) : new IdleSettings(v1Task);
 
 		/// <summary>
@@ -3536,7 +3535,7 @@ namespace Microsoft.Win32.TaskScheduler
 		/// only if the specified network profile is available.
 		/// </summary>
 		[XmlIgnore]
-		[NotNull]
+		
 		public NetworkSettings NetworkSettings => networkSettings ??= new NetworkSettings(v2Settings?.NetworkSettings);
 
 		/// <summary>Releases all resources used by this class.</summary>

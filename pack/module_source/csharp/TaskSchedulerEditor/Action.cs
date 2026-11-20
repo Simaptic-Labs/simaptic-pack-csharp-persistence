@@ -1,4 +1,3 @@
-﻿using JetBrains.Annotations;
 using Microsoft.Win32.TaskScheduler.V2Interop;
 using System;
 using System.Collections.Generic;
@@ -38,7 +37,7 @@ namespace Microsoft.Win32.TaskScheduler
 	/// Abstract base class that provides the common properties that are inherited by all action objects. An action object is created by the
 	/// <see cref="ActionCollection.AddNew"/> method.
 	/// </summary>
-	[PublicAPI]
+	
 	public abstract class Action : IDisposable, ICloneable, IEquatable<Action>, INotifyPropertyChanged, IComparable, IComparable<Action>
 	{
 		internal IAction iAction;
@@ -51,9 +50,9 @@ namespace Microsoft.Win32.TaskScheduler
 		{
 		}
 
-		internal Action([NotNull] IAction action) => iAction = action;
+		internal Action( IAction action) => iAction = action;
 
-		internal Action([NotNull] V1Interop.ITask iTask) => v1Task = iTask;
+		internal Action( V1Interop.ITask iTask) => v1Task = iTask;
 
 		/// <summary>Occurs when a property value changes.</summary>
 		public event PropertyChangedEventHandler PropertyChanged;
@@ -106,7 +105,7 @@ namespace Microsoft.Win32.TaskScheduler
 		/// <summary>Determines whether the specified <see cref="object"/>, is equal to this instance.</summary>
 		/// <param name="obj">The <see cref="object"/> to compare with this instance.</param>
 		/// <returns><c>true</c> if the specified <see cref="object"/> is equal to this instance; otherwise, <c>false</c>.</returns>
-		public override bool Equals([CanBeNull] object obj)
+		public override bool Equals( object obj)
 		{
 			if (obj is Action)
 				return Equals((Action)obj);
@@ -116,7 +115,7 @@ namespace Microsoft.Win32.TaskScheduler
 		/// <summary>Indicates whether the current object is equal to another object of the same type.</summary>
 		/// <param name="other">An object to compare with this object.</param>
 		/// <returns><c>true</c> if the current object is equal to the <paramref name="other"/> parameter; otherwise, <c>false</c>.</returns>
-		public virtual bool Equals([NotNull] Action other) => ActionType == other.ActionType && Id == other.Id;
+		public virtual bool Equals( Action other) => ActionType == other.ActionType && Id == other.Id;
 
 		/// <summary>Returns a hash code for this instance.</summary>
 		/// <returns>A hash code for this instance, suitable for use in hashing algorithms and data structures like a hash table.</returns>
@@ -129,7 +128,7 @@ namespace Microsoft.Win32.TaskScheduler
 		/// <summary>Returns a <see cref="string"/> that represents this action.</summary>
 		/// <param name="culture">The culture.</param>
 		/// <returns>String representation of action.</returns>
-		public virtual string ToString([NotNull] System.Globalization.CultureInfo culture)
+		public virtual string ToString( System.Globalization.CultureInfo culture)
 		{
 			using (new CultureSwitcher(culture))
 				return ToString();
@@ -219,7 +218,7 @@ namespace Microsoft.Win32.TaskScheduler
 
 		/// <summary>Copies the properties from another <see cref="Action"/> the current instance.</summary>
 		/// <param name="sourceAction">The source <see cref="Action"/>.</param>
-		internal virtual void CopyProperties([NotNull] Action sourceAction) => Id = sourceAction.Id;
+		internal virtual void CopyProperties( Action sourceAction) => Id = sourceAction.Id;
 
 		internal abstract void CreateV2Action(IActionCollection iActions);
 
@@ -248,7 +247,7 @@ namespace Microsoft.Win32.TaskScheduler
 			OnPropertyChanged(propName);
 		}
 
-		[NotNull]
+		
 		private static Type GetObjectType(TaskActionType actionType) => actionType switch
 		{
 			TaskActionType.ComHandler => typeof(ComHandlerAction),
@@ -284,17 +283,17 @@ namespace Microsoft.Win32.TaskScheduler
 		/// <summary>Creates an unbound instance of <see cref="ComHandlerAction"/>.</summary>
 		/// <param name="classId">Identifier of the handler class.</param>
 		/// <param name="data">Addition data associated with the handler.</param>
-		public ComHandlerAction(Guid classId, [CanBeNull] string data)
+		public ComHandlerAction(Guid classId,  string data)
 		{
 			ClassId = classId;
 			Data = data;
 		}
 
-		internal ComHandlerAction([NotNull] V1Interop.ITask task) : base(task)
+		internal ComHandlerAction( V1Interop.ITask task) : base(task)
 		{
 		}
 
-		internal ComHandlerAction([NotNull] IAction action) : base(action)
+		internal ComHandlerAction( IAction action) : base(action)
 		{
 		}
 
@@ -310,7 +309,7 @@ namespace Microsoft.Win32.TaskScheduler
 
 		/// <summary>Gets or sets additional data that is associated with the handler.</summary>
 		[DefaultValue(null)]
-		[CanBeNull]
+		
 		public string Data
 		{
 			get => GetProperty<string, IComHandlerAction>(nameof(Data));
@@ -346,7 +345,7 @@ namespace Microsoft.Win32.TaskScheduler
 			}
 		}
 
-		internal override void CreateV2Action([NotNull] IActionCollection iActions) => iAction = iActions.Create(TaskActionType.ComHandler);
+		internal override void CreateV2Action( IActionCollection iActions) => iAction = iActions.Create(TaskActionType.ComHandler);
 
 		internal override string GetPowerShellCommand()
 		{
@@ -359,7 +358,7 @@ namespace Microsoft.Win32.TaskScheduler
 		/// <summary>Gets the name for CLSID.</summary>
 		/// <param name="guid">The unique identifier.</param>
 		/// <returns></returns>
-		[CanBeNull]
+		
 		private static string GetNameForCLSID(Guid guid)
 		{
 			using (var k = Registry.ClassesRoot.OpenSubKey("CLSID", false))
@@ -411,7 +410,7 @@ namespace Microsoft.Win32.TaskScheduler
 		/// <param name="to">E-mail address or addresses that you want to send the e-mail to.</param>
 		/// <param name="body">Body of the e-mail that contains the e-mail message.</param>
 		/// <param name="mailServer">Name of the server that you use to send e-mail from.</param>
-		public EmailAction([CanBeNull] string subject, [NotNull] string from, [NotNull] string to, [CanBeNull] string body, [NotNull] string mailServer)
+		public EmailAction( string subject,  string from,  string to,  string body,  string mailServer)
 		{
 			Subject = subject;
 			From = from;
@@ -420,11 +419,11 @@ namespace Microsoft.Win32.TaskScheduler
 			Server = mailServer;
 		}
 
-		internal EmailAction([NotNull] V1Interop.ITask task) : base(task)
+		internal EmailAction( V1Interop.ITask task) : base(task)
 		{
 		}
 
-		internal EmailAction([NotNull] IAction action) : base(action)
+		internal EmailAction( IAction action) : base(action)
 		{
 		}
 
@@ -496,7 +495,7 @@ namespace Microsoft.Win32.TaskScheduler
 		/// <summary>Gets or sets the header information in the e-mail message to send.</summary>
 		[XmlArray]
 		[XmlArrayItem("HeaderField", typeof(NameValuePair))]
-		[NotNull]
+		
 		public NamedValueCollection HeaderFields
 		{
 			get
@@ -737,18 +736,18 @@ namespace Microsoft.Win32.TaskScheduler
 		/// <param name="workingDirectory">
 		/// Directory that contains either the executable file or the files that are used by the executable file. This value can be null.
 		/// </param>
-		public ExecAction([NotNull] string path, string arguments = null, string workingDirectory = null)
+		public ExecAction( string path, string arguments = null, string workingDirectory = null)
 		{
 			Path = path;
 			Arguments = arguments;
 			WorkingDirectory = workingDirectory;
 		}
 
-		internal ExecAction([NotNull] V1Interop.ITask task) : base(task)
+		internal ExecAction( V1Interop.ITask task) : base(task)
 		{
 		}
 
-		internal ExecAction([NotNull] IAction action) : base(action)
+		internal ExecAction( IAction action) : base(action)
 		{
 		}
 
@@ -854,7 +853,7 @@ namespace Microsoft.Win32.TaskScheduler
 		/// </summary>
 		/// <param name="path">The file path to validate.</param>
 		/// <param name="checkIfExists">if set to <c>true</c> check if the file exists.</param>
-		public void SetValidatedPath([NotNull] string path, bool checkIfExists = true)
+		public void SetValidatedPath( string path, bool checkIfExists = true)
 		{
 			if (IsValidPath(path, checkIfExists, true))
 				Path = path;
@@ -938,17 +937,17 @@ namespace Microsoft.Win32.TaskScheduler
 		/// <summary>Creates a new unbound instance of <see cref="ShowMessageAction"/>.</summary>
 		/// <param name="messageBody">Message text that is displayed in the body of the message box.</param>
 		/// <param name="title">Title of the message box.</param>
-		public ShowMessageAction([CanBeNull] string messageBody, [CanBeNull] string title)
+		public ShowMessageAction( string messageBody,  string title)
 		{
 			MessageBody = messageBody;
 			Title = title;
 		}
 
-		internal ShowMessageAction([NotNull] V1Interop.ITask task) : base(task)
+		internal ShowMessageAction( V1Interop.ITask task) : base(task)
 		{
 		}
 
-		internal ShowMessageAction([NotNull] IAction action) : base(action)
+		internal ShowMessageAction( IAction action) : base(action)
 		{
 		}
 

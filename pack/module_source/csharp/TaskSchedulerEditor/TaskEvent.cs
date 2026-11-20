@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Diagnostics.Eventing.Reader;
-using JetBrains.Annotations;
 
 // ReSharper disable MemberCanBePrivate.Global
 // ReSharper disable AutoPropertyCanBeMadeGetOnly.Global
@@ -347,10 +346,10 @@ namespace Microsoft.Win32.TaskScheduler
 	/// <remarks>
 	/// For events on systems prior to Windows Vista, this class will only have information for the TaskPath, TimeCreated and EventId properties.
 	/// </remarks>
-	[PublicAPI]
+	
 	public sealed class TaskEvent : IComparable<TaskEvent>
 	{
-		internal TaskEvent([NotNull] EventRecord rec)
+		internal TaskEvent( EventRecord rec)
 		{
 			EventId = rec.Id;
 			EventRecord = rec;
@@ -367,7 +366,7 @@ namespace Microsoft.Win32.TaskScheduler
 			DataValues = new EventDataValues(rec as EventLogRecord);
 		}
 
-		internal TaskEvent([NotNull] string taskPath, StandardTaskEventId id, DateTime time)
+		internal TaskEvent( string taskPath, StandardTaskEventId id, DateTime time)
 		{
 			EventId = (int)id;
 			TaskPath = taskPath;
@@ -538,7 +537,7 @@ namespace Microsoft.Win32.TaskScheduler
 		private EventRecord curRec;
 		private EventLogReader log;
 
-		internal TaskEventEnumerator([NotNull] EventLogReader log)
+		internal TaskEventEnumerator( EventLogReader log)
 		{
 			this.log = log;
 		}
@@ -650,7 +649,7 @@ namespace Microsoft.Win32.TaskScheduler
 		/// </summary>
 		/// <param name="taskPath">The task path. This can be retrieved using the <see cref="Task.Path"/> property.</param>
 		/// <exception cref="NotSupportedException">Thrown when instantiated on an OS prior to Windows Vista.</exception>
-		public TaskEventLog([CanBeNull] string taskPath) : this(".", taskPath)
+		public TaskEventLog( string taskPath) : this(".", taskPath)
 		{
 			Initialize(".", BuildQuery(taskPath), true);
 		}
@@ -664,7 +663,7 @@ namespace Microsoft.Win32.TaskScheduler
 		/// <param name="user">The user.</param>
 		/// <param name="password">The password.</param>
 		/// <exception cref="NotSupportedException">Thrown when instantiated on an OS prior to Windows Vista.</exception>
-		public TaskEventLog([NotNull] string machineName, [CanBeNull] string taskPath, string domain = null, string user = null, string password = null)
+		public TaskEventLog( string machineName,  string taskPath, string domain = null, string user = null, string password = null)
 		{
 			Initialize(machineName, BuildQuery(taskPath), true, domain, user, password);
 		}
@@ -859,7 +858,7 @@ namespace Microsoft.Win32.TaskScheduler
 		/// <returns>
 		/// A <see cref="TaskEventEnumerator" /> that can be used to iterate through the collection.
 		/// </returns>
-		[NotNull]
+		
 		public TaskEventEnumerator GetEnumerator(bool reverse)
 		{
 			Query.ReverseDirection = !reverse;

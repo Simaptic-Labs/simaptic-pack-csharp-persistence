@@ -1,4 +1,3 @@
-﻿using JetBrains.Annotations;
 using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
@@ -15,9 +14,9 @@ namespace Microsoft.Win32.TaskScheduler
 		private readonly TaskService svc;
 		private readonly V2Interop.IRunningTaskCollection v2Coll;
 
-		internal RunningTaskCollection([NotNull] TaskService svc) => this.svc = svc;
+		internal RunningTaskCollection( TaskService svc) => this.svc = svc;
 
-		internal RunningTaskCollection([NotNull] TaskService svc, [NotNull] V2Interop.IRunningTaskCollection iTaskColl)
+		internal RunningTaskCollection( TaskService svc,  V2Interop.IRunningTaskCollection iTaskColl)
 		{
 			this.svc = svc;
 			v2Coll = iTaskColl;
@@ -92,7 +91,7 @@ namespace Microsoft.Win32.TaskScheduler
 			private readonly TaskService svc;
 			private readonly TaskCollection.V1TaskEnumerator tEnum;
 
-			internal V1RunningTaskEnumerator([NotNull] TaskService svc)
+			internal V1RunningTaskEnumerator( TaskService svc)
 			{
 				this.svc = svc;
 				tEnum = new TaskCollection.V1TaskEnumerator(svc);
@@ -145,7 +144,7 @@ namespace Microsoft.Win32.TaskScheduler
 	///    }
 	/// }</code>
 	/// </example>
-	[PublicAPI]
+	
 	public sealed class TaskCollection : IReadOnlyList<Task>, IDisposable
 	{
 		private readonly TaskFolder fld;
@@ -154,14 +153,14 @@ namespace Microsoft.Win32.TaskScheduler
 		private Regex filter;
 		private V1Interop.ITaskScheduler v1TS;
 
-		internal TaskCollection([NotNull] TaskService svc, Regex filter = null)
+		internal TaskCollection( TaskService svc, Regex filter = null)
 		{
 			this.svc = svc;
 			Filter = filter;
 			v1TS = svc.v1TaskScheduler;
 		}
 
-		internal TaskCollection([NotNull] TaskFolder folder, [NotNull] V2Interop.IRegisteredTaskCollection iTaskColl, Regex filter = null)
+		internal TaskCollection( TaskFolder folder,  V2Interop.IRegisteredTaskCollection iTaskColl, Regex filter = null)
 		{
 			svc = folder.TaskService;
 			Filter = filter;
@@ -255,7 +254,7 @@ namespace Microsoft.Win32.TaskScheduler
 		/// <summary>Determines whether the specified task exists.</summary>
 		/// <param name="taskName">The name of the task.</param>
 		/// <returns>true if task exists; otherwise, false.</returns>
-		public bool Exists([NotNull] string taskName)
+		public bool Exists( string taskName)
 		{
 			try
 			{

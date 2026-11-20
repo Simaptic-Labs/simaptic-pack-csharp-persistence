@@ -7,7 +7,7 @@ namespace Microsoft.Win32.TaskScheduler
 	{
 		private readonly System.Globalization.CultureInfo cur, curUI;
 
-		public CultureSwitcher([JetBrains.Annotations.NotNull] System.Globalization.CultureInfo culture)
+		public CultureSwitcher( System.Globalization.CultureInfo culture)
 		{
 			cur = Thread.CurrentThread.CurrentCulture;
 			curUI = Thread.CurrentThread.CurrentUICulture;

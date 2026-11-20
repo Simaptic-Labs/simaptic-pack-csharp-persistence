@@ -3,7 +3,6 @@ using System.Diagnostics;
 using System.Runtime.Serialization;
 using System.Security;
 using System.Security.Permissions;
-using JetBrains.Annotations;
 
 namespace Microsoft.Win32.TaskScheduler
 {
@@ -11,7 +10,7 @@ namespace Microsoft.Win32.TaskScheduler
 	/// Abstract class for throwing a method specific exception.
 	/// </summary>
 	[DebuggerStepThrough, Serializable]
-	[PublicAPI]
+	
 	public abstract class TSNotSupportedException : Exception
 	{
 		/// <summary>Defines the minimum supported version for the action not allowed by this exception.</summary>

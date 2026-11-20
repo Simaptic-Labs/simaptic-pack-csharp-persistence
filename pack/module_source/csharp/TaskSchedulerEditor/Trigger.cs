@@ -1,4 +1,3 @@
-﻿using JetBrains.Annotations;
 using Microsoft.Win32.TaskScheduler.V2Interop;
 using System;
 using System.Collections.Generic;
@@ -185,11 +184,11 @@ namespace Microsoft.Win32.TaskScheduler
 		/// <summary>Creates an unbound instance of a <see cref="BootTrigger"/>.</summary>
 		public BootTrigger() : base(TaskTriggerType.Boot) { }
 
-		internal BootTrigger([NotNull] V1Interop.ITaskTrigger iTrigger) : base(iTrigger, V1Interop.TaskTriggerType.OnSystemStart)
+		internal BootTrigger( V1Interop.ITaskTrigger iTrigger) : base(iTrigger, V1Interop.TaskTriggerType.OnSystemStart)
 		{
 		}
 
-		internal BootTrigger([NotNull] ITrigger iTrigger) : base(iTrigger)
+		internal BootTrigger( ITrigger iTrigger) : base(iTrigger)
 		{
 		}
 
@@ -227,7 +226,7 @@ namespace Microsoft.Win32.TaskScheduler
 		private TimeSpan delay = TimeSpan.MinValue;
 		private string name = string.Empty;
 
-		internal CustomTrigger([NotNull] ITrigger iTrigger) : base(iTrigger)
+		internal CustomTrigger( ITrigger iTrigger) : base(iTrigger)
 		{
 		}
 
@@ -325,13 +324,13 @@ namespace Microsoft.Win32.TaskScheduler
 		/// <param name="daysInterval">Interval between the days in the schedule.</param>
 		public DailyTrigger(short daysInterval = 1) : base(TaskTriggerType.Daily) => DaysInterval = daysInterval;
 
-		internal DailyTrigger([NotNull] V1Interop.ITaskTrigger iTrigger) : base(iTrigger, V1Interop.TaskTriggerType.RunDaily)
+		internal DailyTrigger( V1Interop.ITaskTrigger iTrigger) : base(iTrigger, V1Interop.TaskTriggerType.RunDaily)
 		{
 			if (v1TriggerData.Data.daily.DaysInterval == 0)
 				v1TriggerData.Data.daily.DaysInterval = 1;
 		}
 
-		internal DailyTrigger([NotNull] ITrigger iTrigger) : base(iTrigger)
+		internal DailyTrigger( ITrigger iTrigger) : base(iTrigger)
 		{
 		}
 
@@ -466,7 +465,7 @@ namespace Microsoft.Win32.TaskScheduler
 		/// <param name="eventId">The event's id. Can be <c>null</c>.</param>
 		public EventTrigger(string log, string source, int? eventId) : this() => SetBasic(log, source, eventId);
 
-		internal EventTrigger([NotNull] ITrigger iTrigger) : base(iTrigger)
+		internal EventTrigger( ITrigger iTrigger) : base(iTrigger)
 		{
 		}
 
@@ -613,7 +612,7 @@ namespace Microsoft.Win32.TaskScheduler
 		/// <param name="log">The event's log.</param>
 		/// <param name="source">The event's source. Can be <c>null</c>.</param>
 		/// <param name="eventId">The event's id. Can be <c>null</c>.</param>
-		public void SetBasic([NotNull] string log, string source, int? eventId)
+		public void SetBasic( string log, string source, int? eventId)
 		{
 			ValueQueries.Clear();
 			Subscription = BuildQuery(log, source, eventId);
@@ -661,11 +660,11 @@ namespace Microsoft.Win32.TaskScheduler
 		/// <summary>Creates an unbound instance of a <see cref="IdleTrigger"/>.</summary>
 		public IdleTrigger() : base(TaskTriggerType.Idle) { }
 
-		internal IdleTrigger([NotNull] V1Interop.ITaskTrigger iTrigger) : base(iTrigger, V1Interop.TaskTriggerType.OnIdle)
+		internal IdleTrigger( V1Interop.ITaskTrigger iTrigger) : base(iTrigger, V1Interop.TaskTriggerType.OnIdle)
 		{
 		}
 
-		internal IdleTrigger([NotNull] ITrigger iTrigger) : base(iTrigger)
+		internal IdleTrigger( ITrigger iTrigger) : base(iTrigger)
 		{
 		}
 
@@ -698,11 +697,11 @@ namespace Microsoft.Win32.TaskScheduler
 		/// <summary>Creates an unbound instance of a <see cref="LogonTrigger"/>.</summary>
 		public LogonTrigger() : base(TaskTriggerType.Logon) { }
 
-		internal LogonTrigger([NotNull] V1Interop.ITaskTrigger iTrigger) : base(iTrigger, V1Interop.TaskTriggerType.OnLogon)
+		internal LogonTrigger( V1Interop.ITaskTrigger iTrigger) : base(iTrigger, V1Interop.TaskTriggerType.OnLogon)
 		{
 		}
 
-		internal LogonTrigger([NotNull] ITrigger iTrigger) : base(iTrigger)
+		internal LogonTrigger( ITrigger iTrigger) : base(iTrigger)
 		{
 		}
 
@@ -781,7 +780,7 @@ namespace Microsoft.Win32.TaskScheduler
 			WeeksOfMonth = weeksOfMonth;
 		}
 
-		internal MonthlyDOWTrigger([NotNull] V1Interop.ITaskTrigger iTrigger) : base(iTrigger, V1Interop.TaskTriggerType.RunMonthlyDOW)
+		internal MonthlyDOWTrigger( V1Interop.ITaskTrigger iTrigger) : base(iTrigger, V1Interop.TaskTriggerType.RunMonthlyDOW)
 		{
 			if (v1TriggerData.Data.monthlyDOW.Months == 0)
 				v1TriggerData.Data.monthlyDOW.Months = MonthsOfTheYear.AllMonths;
@@ -789,7 +788,7 @@ namespace Microsoft.Win32.TaskScheduler
 				v1TriggerData.Data.monthlyDOW.DaysOfTheWeek = DaysOfTheWeek.Sunday;
 		}
 
-		internal MonthlyDOWTrigger([NotNull] ITrigger iTrigger) : base(iTrigger)
+		internal MonthlyDOWTrigger( ITrigger iTrigger) : base(iTrigger)
 		{
 		}
 
@@ -973,7 +972,7 @@ namespace Microsoft.Win32.TaskScheduler
 
 		/// <summary>Reads the subclass XML for V1 streams.</summary>
 		/// <param name="reader">The reader.</param>
-		private void ReadMyXml([NotNull] System.Xml.XmlReader reader)
+		private void ReadMyXml( System.Xml.XmlReader reader)
 		{
 			reader.ReadStartElement("ScheduleByMonthDayOfWeek");
 			while (reader.MoveToContent() == System.Xml.XmlNodeType.Element)
@@ -1051,7 +1050,7 @@ namespace Microsoft.Win32.TaskScheduler
 
 		/// <summary>Writes the subclass XML for V1 streams.</summary>
 		/// <param name="writer">The writer.</param>
-		private void WriteMyXml([NotNull] System.Xml.XmlWriter writer)
+		private void WriteMyXml( System.Xml.XmlWriter writer)
 		{
 			writer.WriteStartElement("ScheduleByMonthDayOfWeek");
 
@@ -1110,7 +1109,7 @@ namespace Microsoft.Win32.TaskScheduler
 			MonthsOfYear = monthsOfYear;
 		}
 
-		internal MonthlyTrigger([NotNull] V1Interop.ITaskTrigger iTrigger) : base(iTrigger, V1Interop.TaskTriggerType.RunMonthly)
+		internal MonthlyTrigger( V1Interop.ITaskTrigger iTrigger) : base(iTrigger, V1Interop.TaskTriggerType.RunMonthly)
 		{
 			if (v1TriggerData.Data.monthlyDate.Months == 0)
 				v1TriggerData.Data.monthlyDate.Months = MonthsOfTheYear.AllMonths;
@@ -1118,7 +1117,7 @@ namespace Microsoft.Win32.TaskScheduler
 				v1TriggerData.Data.monthlyDate.Days = 1;
 		}
 
-		internal MonthlyTrigger([NotNull] ITrigger iTrigger) : base(iTrigger)
+		internal MonthlyTrigger( ITrigger iTrigger) : base(iTrigger)
 		{
 		}
 
@@ -1312,7 +1311,7 @@ namespace Microsoft.Win32.TaskScheduler
 
 		/// <summary>Reads the subclass XML for V1 streams.</summary>
 		/// <param name="reader">The reader.</param>
-		private void ReadMyXml([NotNull] System.Xml.XmlReader reader)
+		private void ReadMyXml( System.Xml.XmlReader reader)
 		{
 			reader.ReadStartElement("ScheduleByMonth");
 			while (reader.MoveToContent() == System.Xml.XmlNodeType.Element)
@@ -1361,7 +1360,7 @@ namespace Microsoft.Win32.TaskScheduler
 			reader.ReadEndElement();
 		}
 
-		private void WriteMyXml([NotNull] System.Xml.XmlWriter writer)
+		private void WriteMyXml( System.Xml.XmlWriter writer)
 		{
 			writer.WriteStartElement("ScheduleByMonth");
 
@@ -1400,7 +1399,7 @@ namespace Microsoft.Win32.TaskScheduler
 		/// <summary>Creates an unbound instance of a <see cref="RegistrationTrigger"/>.</summary>
 		public RegistrationTrigger() : base(TaskTriggerType.Registration) { }
 
-		internal RegistrationTrigger([NotNull] ITrigger iTrigger) : base(iTrigger)
+		internal RegistrationTrigger( ITrigger iTrigger) : base(iTrigger)
 		{
 		}
 
@@ -1474,7 +1473,7 @@ namespace Microsoft.Win32.TaskScheduler
 			StopAtDurationEnd = stopAtDurationEnd;
 		}
 
-		internal RepetitionPattern([NotNull] Trigger parent)
+		internal RepetitionPattern( Trigger parent)
 		{
 			pTrigger = parent;
 			if (pTrigger?.v2Trigger != null)
@@ -1644,7 +1643,7 @@ namespace Microsoft.Win32.TaskScheduler
 			}
 		}
 
-		internal void Set([NotNull] RepetitionPattern value)
+		internal void Set( RepetitionPattern value)
 		{
 			Duration = value.Duration;
 			Interval = value.Interval;
@@ -1695,7 +1694,7 @@ namespace Microsoft.Win32.TaskScheduler
 		/// <param name="userId">The user identifier.</param>
 		public SessionStateChangeTrigger(TaskSessionStateChangeType stateChange, string userId = null) : this() { StateChange = stateChange; UserId = userId; }
 
-		internal SessionStateChangeTrigger([NotNull] ITrigger iTrigger) : base(iTrigger)
+		internal SessionStateChangeTrigger( ITrigger iTrigger) : base(iTrigger)
 		{
 		}
 
@@ -1799,11 +1798,11 @@ namespace Microsoft.Win32.TaskScheduler
 		/// <param name="startBoundary">Date and time for the trigger to fire.</param>
 		public TimeTrigger(DateTime startBoundary) : base(TaskTriggerType.Time) => StartBoundary = startBoundary;
 
-		internal TimeTrigger([NotNull] V1Interop.ITaskTrigger iTrigger) : base(iTrigger, V1Interop.TaskTriggerType.RunOnce)
+		internal TimeTrigger( V1Interop.ITaskTrigger iTrigger) : base(iTrigger, V1Interop.TaskTriggerType.RunOnce)
 		{
 		}
 
-		internal TimeTrigger([NotNull] ITrigger iTrigger) : base(iTrigger)
+		internal TimeTrigger( ITrigger iTrigger) : base(iTrigger)
 		{
 		}
 
@@ -1860,7 +1859,7 @@ namespace Microsoft.Win32.TaskScheduler
 		private readonly TaskTriggerType ttype;
 		private RepetitionPattern repititionPattern;
 
-		internal Trigger([NotNull] V1Interop.ITaskTrigger trigger, V1Interop.TaskTriggerType type)
+		internal Trigger( V1Interop.ITaskTrigger trigger, V1Interop.TaskTriggerType type)
 		{
 			v1Trigger = trigger;
 			v1TriggerData = trigger.GetTrigger();
@@ -1868,7 +1867,7 @@ namespace Microsoft.Win32.TaskScheduler
 			ttype = ConvertFromV1TriggerType(type);
 		}
 
-		internal Trigger([NotNull] ITrigger iTrigger)
+		internal Trigger( ITrigger iTrigger)
 		{
 			v2Trigger = iTrigger;
 			ttype = iTrigger.Type;
@@ -2246,7 +2245,7 @@ namespace Microsoft.Win32.TaskScheduler
 		/// <summary>Returns a <see cref="string"/> that represents this trigger in a specific language.</summary>
 		/// <param name="culture">The language of the resulting string.</param>
 		/// <returns>String value of trigger.</returns>
-		public virtual string ToString([NotNull] CultureInfo culture)
+		public virtual string ToString( CultureInfo culture)
 		{
 			using (new CultureSwitcher(culture))
 				return ToString();
@@ -2265,9 +2264,9 @@ namespace Microsoft.Win32.TaskScheduler
 			return (V1Interop.TaskTriggerType)tv1;
 		}
 
-		internal static Trigger CreateTrigger([NotNull] V1Interop.ITaskTrigger trigger) => CreateTrigger(trigger, trigger.GetTrigger().Type);
+		internal static Trigger CreateTrigger( V1Interop.ITaskTrigger trigger) => CreateTrigger(trigger, trigger.GetTrigger().Type);
 
-		internal static Trigger CreateTrigger([NotNull] V1Interop.ITaskTrigger trigger, V1Interop.TaskTriggerType triggerType)
+		internal static Trigger CreateTrigger( V1Interop.ITaskTrigger trigger, V1Interop.TaskTriggerType triggerType)
 		{
 			Trigger t = triggerType switch
 			{
@@ -2284,7 +2283,7 @@ namespace Microsoft.Win32.TaskScheduler
 			return t;
 		}
 
-		internal static Trigger CreateTrigger([NotNull] ITrigger iTrigger, ITaskDefinition iDef = null)
+		internal static Trigger CreateTrigger( ITrigger iTrigger, ITaskDefinition iDef = null)
 		{
 			switch (iTrigger.Type)
 			{
@@ -2363,7 +2362,7 @@ namespace Microsoft.Win32.TaskScheduler
 			return span.ToString();
 		}
 
-		internal virtual void Bind([NotNull] V1Interop.ITask iTask)
+		internal virtual void Bind( V1Interop.ITask iTask)
 		{
 			if (v1Trigger == null)
 			{
@@ -2372,7 +2371,7 @@ namespace Microsoft.Win32.TaskScheduler
 			SetV1TriggerData();
 		}
 
-		internal virtual void Bind([NotNull] ITaskDefinition iTaskDef)
+		internal virtual void Bind( ITaskDefinition iTaskDef)
 		{
 			var iTriggers = iTaskDef.Triggers;
 			v2Trigger = iTriggers.Create(ttype);
@@ -2492,7 +2491,7 @@ namespace Microsoft.Win32.TaskScheduler
 			WeeksInterval = weeksInterval;
 		}
 
-		internal WeeklyTrigger([NotNull] V1Interop.ITaskTrigger iTrigger) : base(iTrigger, V1Interop.TaskTriggerType.RunWeekly)
+		internal WeeklyTrigger( V1Interop.ITaskTrigger iTrigger) : base(iTrigger, V1Interop.TaskTriggerType.RunWeekly)
 		{
 			if (v1TriggerData.Data.weekly.DaysOfTheWeek == 0)
 				v1TriggerData.Data.weekly.DaysOfTheWeek = DaysOfTheWeek.Sunday;
@@ -2500,7 +2499,7 @@ namespace Microsoft.Win32.TaskScheduler
 				v1TriggerData.Data.weekly.WeeksInterval = 1;
 		}
 
-		internal WeeklyTrigger([NotNull] ITrigger iTrigger) : base(iTrigger)
+		internal WeeklyTrigger( ITrigger iTrigger) : base(iTrigger)
 		{
 		}
 
@@ -2673,7 +2672,7 @@ namespace Microsoft.Win32.TaskScheduler
 
 		internal delegate void CalendarXmlWriter(System.Xml.XmlWriter writer);
 
-		public static void WriteXml([NotNull] System.Xml.XmlWriter writer, [NotNull] Trigger t, [NotNull] CalendarXmlWriter calWriterProc)
+		public static void WriteXml( System.Xml.XmlWriter writer,  Trigger t,  CalendarXmlWriter calWriterProc)
 		{
 			if (!t.Enabled)
 				writer.WriteElementString("Enabled", System.Xml.XmlConvert.ToString(t.Enabled));
@@ -2684,7 +2683,7 @@ namespace Microsoft.Win32.TaskScheduler
 			calWriterProc(writer);
 		}
 
-		internal static Trigger GetTriggerFromXml([NotNull] System.Xml.XmlReader reader)
+		internal static Trigger GetTriggerFromXml( System.Xml.XmlReader reader)
 		{
 			Trigger t = null;
 			var xml = reader.ReadOuterXml();
@@ -2720,7 +2719,7 @@ namespace Microsoft.Win32.TaskScheduler
 			return t;
 		}
 
-		internal static void ReadXml([NotNull] System.Xml.XmlReader reader, [NotNull] Trigger t, [NotNull] CalendarXmlReader calReaderProc)
+		internal static void ReadXml( System.Xml.XmlReader reader,  Trigger t,  CalendarXmlReader calReaderProc)
 		{
 			reader.ReadStartElement("CalendarTrigger", TaskDefinition.tns);
 			while (reader.MoveToContent() == System.Xml.XmlNodeType.Element)

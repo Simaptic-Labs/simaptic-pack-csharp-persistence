@@ -5,7 +5,6 @@ using System.Runtime.InteropServices;
 using System.Security;
 using System.Security.AccessControl;
 using System.Text.RegularExpressions;
-using JetBrains.Annotations;
 using Microsoft.Win32.TaskScheduler.V1Interop;
 using Microsoft.Win32.TaskScheduler.V2Interop;
 
@@ -14,7 +13,7 @@ namespace Microsoft.Win32.TaskScheduler
 	/// <summary>
 	/// Provides the methods that are used to register (create) tasks in the folder, remove tasks from the folder, and create or remove subfolders from the folder.
 	/// </summary>
-	[PublicAPI]
+	
 	public sealed class TaskFolder : IDisposable, IComparable<TaskFolder>
 	{
 		private ITaskScheduler v1List;
@@ -22,13 +21,13 @@ namespace Microsoft.Win32.TaskScheduler
 
 		internal const string rootString = @"\";
 
-		internal TaskFolder([NotNull] TaskService svc)
+		internal TaskFolder( TaskService svc)
 		{
 			TaskService = svc;
 			v1List = svc.v1TaskScheduler;
 		}
 
-		internal TaskFolder([NotNull] TaskService svc, [NotNull] ITaskFolder iFldr)
+		internal TaskFolder( TaskService svc,  ITaskFolder iFldr)
 		{
 			TaskService = svc;
 			v2Folder = iFldr;
@@ -50,13 +49,13 @@ namespace Microsoft.Win32.TaskScheduler
 		/// <value>
 		/// A <see cref="System.Collections.Generic.IEnumerator{Task}"/> for all <see cref="Task"/> instances.
 		/// </value>
-		[NotNull, ItemNotNull]
+		
 		public IEnumerable<Task> AllTasks => EnumerateFolderTasks(this);
 
 		/// <summary>
 		/// Gets the name that is used to identify the folder that contains a task.
 		/// </summary>
-		[NotNull]
+		
 		public string Name => (v2Folder == null) ? rootString : v2Folder.Name;
 
 		/// <summary>
@@ -84,11 +83,11 @@ namespace Microsoft.Win32.TaskScheduler
 		/// <summary>
 		/// Gets the path to where the folder is stored.
 		/// </summary>
-		[NotNull]
+		
 		public string Path => (v2Folder == null) ? rootString : v2Folder.Path;
 
-		[NotNull]
-		internal TaskFolder GetFolder([NotNull] string path)
+		
+		internal TaskFolder GetFolder( string path)
 		{
 			if (v2Folder != null)
 				return new TaskFolder(TaskService, v2Folder.GetFolder(path));
@@ -109,7 +108,7 @@ namespace Microsoft.Win32.TaskScheduler
 		/// <summary>
 		/// Gets all the subfolders in the folder.
 		/// </summary>
-		[NotNull, ItemNotNull]
+		
 		public TaskFolderCollection SubFolders
 		{
 			get
@@ -126,7 +125,7 @@ namespace Microsoft.Win32.TaskScheduler
 		/// <summary>
 		/// Gets a collection of all the tasks in the folder.
 		/// </summary>
-		[NotNull, ItemNotNull]
+		
 		public TaskCollection Tasks => GetTasks();
 
 		/// <summary>
@@ -151,7 +150,7 @@ namespace Microsoft.Win32.TaskScheduler
 		/// <param name="sd">The security descriptor associated with the folder.</param>
 		/// <returns>A <see cref="TaskFolder"/> instance that represents the new subfolder.</returns>
 		[Obsolete("This method will be removed in deference to the CreateFolder(string, TaskSecurity) method.")]
-		public TaskFolder CreateFolder([NotNull] string subFolderName, GenericSecurityDescriptor sd) => CreateFolder(subFolderName, sd?.GetSddlForm(Task.defaultAccessControlSections));
+		public TaskFolder CreateFolder( string subFolderName, GenericSecurityDescriptor sd) => CreateFolder(subFolderName, sd?.GetSddlForm(Task.defaultAccessControlSections));
 
 		/// <summary>
 		/// Creates a folder for related tasks. Not available to Task Scheduler 1.0.
@@ -159,7 +158,7 @@ namespace Microsoft.Win32.TaskScheduler
 		/// <param name="subFolderName">The name used to identify the folder. If "FolderName\SubFolder1\SubFolder2" is specified, the entire folder tree will be created if the folders do not exist. This parameter can be a relative path to the current <see cref="TaskFolder"/> instance. The root task folder is specified with a backslash (\). An example of a task folder path, under the root task folder, is \MyTaskFolder. The '.' character cannot be used to specify the current task folder and the '..' characters cannot be used to specify the parent task folder in the path.</param>
 		/// <param name="folderSecurity">The task security associated with the folder.</param>
 		/// <returns>A <see cref="TaskFolder"/> instance that represents the new subfolder.</returns>
-		public TaskFolder CreateFolder([NotNull] string subFolderName, [NotNull] TaskSecurity folderSecurity)
+		public TaskFolder CreateFolder( string subFolderName,  TaskSecurity folderSecurity)
 		{
 			if (folderSecurity == null)
 				throw new ArgumentNullException(nameof(folderSecurity));
@@ -176,7 +175,7 @@ namespace Microsoft.Win32.TaskScheduler
 		/// <exception cref="System.Security.SecurityException">Security descriptor mismatch between specified credentials and credentials on existing folder by same name.</exception>
 		/// <exception cref="System.ArgumentException">Invalid SDDL form.</exception>
 		/// <exception cref="Microsoft.Win32.TaskScheduler.NotV1SupportedException">Not supported under Task Scheduler 1.0.</exception>
-		public TaskFolder CreateFolder([NotNull] string subFolderName, string sddlForm = null, bool exceptionOnExists = true)
+		public TaskFolder CreateFolder( string subFolderName, string sddlForm = null, bool exceptionOnExists = true)
 		{
 			if (v2Folder == null) throw new NotV1SupportedException();
 			ITaskFolder ifld = null;
@@ -218,7 +217,7 @@ namespace Microsoft.Win32.TaskScheduler
 		/// <param name="subFolderName">The name of the subfolder to be removed. The root task folder is specified with a backslash (\). This parameter can be a relative path to the folder you want to delete. An example of a task folder path, under the root task folder, is \MyTaskFolder. The '.' character cannot be used to specify the current task folder and the '..' characters cannot be used to specify the parent task folder in the path.</param>
 		/// <param name="exceptionOnNotExists">Set this value to false to avoid having an exception called if the folder does not exist.</param>
 		/// <exception cref="Microsoft.Win32.TaskScheduler.NotV1SupportedException">Not supported under Task Scheduler 1.0.</exception>
-		public void DeleteFolder([NotNull] string subFolderName, bool exceptionOnNotExists = true)
+		public void DeleteFolder( string subFolderName, bool exceptionOnNotExists = true)
 		{
 			if (v2Folder != null)
 			{
@@ -242,7 +241,7 @@ namespace Microsoft.Win32.TaskScheduler
 		/// characters cannot be used to specify the parent task folder in the path.
 		/// </param>
 		/// <param name="exceptionOnNotExists">Set this value to false to avoid having an exception called if the task does not exist.</param>
-		public void DeleteTask([NotNull] string name, bool exceptionOnNotExists = true)
+		public void DeleteTask( string name, bool exceptionOnNotExists = true)
 		{
 			try
 			{
@@ -270,7 +269,7 @@ namespace Microsoft.Win32.TaskScheduler
 		/// <note type="note">If a filter is supplied and filters out a folder, none of its subfolders will be processed, regardless of them
 		/// matching the filter.</note>
 		/// </returns>
-		[NotNull, ItemNotNull]
+		
 		public IEnumerable<TaskFolder> EnumerateFolders(Predicate<TaskFolder> filter = null, bool recurse = false)
 		{
 			foreach (var fld in SubFolders)
@@ -291,7 +290,7 @@ namespace Microsoft.Win32.TaskScheduler
 		/// <param name="filter">An optional predicate used to filter the returned <see cref="Task"/> instances.</param>
 		/// <param name="recurse">Specifies whether the enumeration should include tasks in any subfolders.</param>
 		/// <returns>An enumerable collection of directories that matches <paramref name="filter"/> and <paramref name="recurse"/>.</returns>
-		[NotNull, ItemNotNull]
+		
 		public IEnumerable<Task> EnumerateTasks(Predicate<Task> filter = null, bool recurse = false) => EnumerateFolderTasks(this, filter, recurse);
 
 		/// <summary>Determines whether the specified <see cref="System.Object"/>, is equal to this instance.</summary>
@@ -309,7 +308,7 @@ namespace Microsoft.Win32.TaskScheduler
 		/// current <see cref="TaskFolder"/> object.
 		/// </summary>
 		/// <returns>A <see cref="TaskSecurity"/> object that encapsulates the access control rules for the current folder.</returns>
-		[NotNull]
+		
 		public TaskSecurity GetAccessControl() => GetAccessControl(Task.defaultAccessControlSections);
 
 		/// <summary>
@@ -320,7 +319,7 @@ namespace Microsoft.Win32.TaskScheduler
 		/// One of the <see cref="System.Security.AccessControl.AccessControlSections"/> values that specifies which group of access control entries to retrieve.
 		/// </param>
 		/// <returns>A <see cref="TaskSecurity"/> object that encapsulates the access control rules for the current folder.</returns>
-		[NotNull]
+		
 		public TaskSecurity GetAccessControl(AccessControlSections includeSections) => new(this, includeSections);
 
 		/// <summary>Returns a hash code for this instance.</summary>
@@ -351,7 +350,7 @@ namespace Microsoft.Win32.TaskScheduler
 		/// </summary>
 		/// <param name="filter">The optional name filter expression.</param>
 		/// <returns>Collection of all matching tasks.</returns>
-		[NotNull, ItemNotNull]
+		
 		public TaskCollection GetTasks(Regex filter = null)
 		{
 			if (v2Folder != null)
@@ -365,7 +364,7 @@ namespace Microsoft.Win32.TaskScheduler
 		/// <param name="overwriteExisting">If set to <see langword="true" />, overwrites any existing task with the same name.</param>
 		/// <returns>A <see cref="Task" /> instance that represents the new task.</returns>
 		/// <exception cref="NotV1SupportedException">Importing from an XML file is only supported under Task Scheduler 2.0.</exception>
-		public Task ImportTask(string path, [NotNull] string xmlFile, bool overwriteExisting = true) => RegisterTask(path, File.ReadAllText(xmlFile), overwriteExisting ? TaskCreation.CreateOrUpdate : TaskCreation.Create);
+		public Task ImportTask(string path,  string xmlFile, bool overwriteExisting = true) => RegisterTask(path, File.ReadAllText(xmlFile), overwriteExisting ? TaskCreation.CreateOrUpdate : TaskCreation.Create);
 
 		/// <summary>
 		/// Registers (creates) a new task in the folder using XML to define the task.
@@ -402,7 +401,7 @@ namespace Microsoft.Win32.TaskScheduler
 		/// // Register the task in the root folder of the local machine using the SYSTEM account defined in XML
 		/// TaskService.Instance.RootFolder.RegisterTaskDefinition("Test", xml);
 		/// ]]></code></example>
-		public Task RegisterTask(string path, [NotNull] string xmlText, TaskCreation createType = TaskCreation.CreateOrUpdate, string userId = null, string password = null, TaskLogonType logonType = TaskLogonType.S4U, string sddl = null)
+		public Task RegisterTask(string path,  string xmlText, TaskCreation createType = TaskCreation.CreateOrUpdate, string userId = null, string password = null, TaskLogonType logonType = TaskLogonType.S4U, string sddl = null)
 		{
 			if (v2Folder != null)
 				return Task.CreateTask(TaskService, v2Folder.RegisterTask(path, xmlText, (int)createType, userId, password, logonType, sddl));
@@ -434,7 +433,7 @@ namespace Microsoft.Win32.TaskScheduler
 		/// // Register the task in the root folder of the local machine using the current user and the S4U logon type
 		/// TaskService.Instance.RootFolder.RegisterTaskDefinition("Test", td);
 		/// ]]></code></example>
-		public Task RegisterTaskDefinition(string path, [NotNull] TaskDefinition definition) => RegisterTaskDefinition(path, definition, TaskCreation.CreateOrUpdate,
+		public Task RegisterTaskDefinition(string path,  TaskDefinition definition) => RegisterTaskDefinition(path, definition, TaskCreation.CreateOrUpdate,
 				definition.Principal.ToString(), null, definition.Principal.LogonType);
 
 		/// <summary>
@@ -487,7 +486,7 @@ namespace Microsoft.Win32.TaskScheduler
 		/// <code lang="cs"><![CDATA[
 		/// TaskService.Instance.RootFolder.RegisterTaskDefinition("TaskName", taskDefinition, TaskCreation.CreateOrUpdate, "userDomain\\userName", "userPassword", TaskLogonType.Password, @"O:BAG:DUD:(A;ID;0x1f019f;;;BA)(A;ID;0x1f019f;;;SY)(A;ID;FA;;;BA)(A;;FR;;;BU)");
 		/// ]]></code></example>
-		public Task RegisterTaskDefinition([NotNull] string path, [NotNull] TaskDefinition definition, TaskCreation createType, string userId, string password = null, TaskLogonType logonType = TaskLogonType.S4U, string sddl = null)
+		public Task RegisterTaskDefinition( string path,  TaskDefinition definition, TaskCreation createType, string userId, string password = null, TaskLogonType logonType = TaskLogonType.S4U, string sddl = null)
 		{
 			if (definition.Actions.Count is<1 or >32)
 				throw new ArgumentOutOfRangeException(nameof(definition.Actions), @"A task must be registered with at least one action and no more than 32 actions.");
@@ -587,7 +586,7 @@ namespace Microsoft.Win32.TaskScheduler
 		/// Applies access control list (ACL) entries described by a <see cref="TaskSecurity"/> object to the file described by the current <see cref="TaskFolder"/> object.
 		/// </summary>
 		/// <param name="taskSecurity">A <see cref="TaskSecurity"/> object that describes an access control list (ACL) entry to apply to the current folder.</param>
-		public void SetAccessControl([NotNull] TaskSecurity taskSecurity) => taskSecurity.Persist(this);
+		public void SetAccessControl( TaskSecurity taskSecurity) => taskSecurity.Persist(this);
 
 		/// <summary>
 		/// Sets the security descriptor for the folder. Not available to Task Scheduler 1.0.
@@ -595,7 +594,7 @@ namespace Microsoft.Win32.TaskScheduler
 		/// <param name="sd">The security descriptor for the folder.</param>
 		/// <param name="includeSections">Section(s) of the security descriptor to set.</param>
 		[Obsolete("This method will be removed in deference to the SetAccessControl and SetSecurityDescriptorSddlForm methods.")]
-		public void SetSecurityDescriptor([NotNull] GenericSecurityDescriptor sd, SecurityInfos includeSections = Task.defaultSecurityInfosSections) => SetSecurityDescriptorSddlForm(sd.GetSddlForm((AccessControlSections)includeSections));
+		public void SetSecurityDescriptor( GenericSecurityDescriptor sd, SecurityInfos includeSections = Task.defaultSecurityInfosSections) => SetSecurityDescriptorSddlForm(sd.GetSddlForm((AccessControlSections)includeSections));
 
 		/// <summary>
 		/// Sets the security descriptor for the folder. Not available to Task Scheduler 1.0.
@@ -603,7 +602,7 @@ namespace Microsoft.Win32.TaskScheduler
 		/// <param name="sddlForm">The security descriptor for the folder.</param>
 		/// <param name="options">Flags that specify how to set the security descriptor.</param>
 		/// <exception cref="NotV1SupportedException">Not supported under Task Scheduler 1.0.</exception>
-		public void SetSecurityDescriptorSddlForm([NotNull] string sddlForm, TaskSetSecurityOptions options = TaskSetSecurityOptions.None)
+		public void SetSecurityDescriptorSddlForm( string sddlForm, TaskSetSecurityOptions options = TaskSetSecurityOptions.None)
 		{
 			if (v2Folder != null)
 				v2Folder.SetSecurityDescriptor(sddlForm, (int)options);
@@ -637,7 +636,7 @@ namespace Microsoft.Win32.TaskScheduler
 		/// <param name="results">The results.</param>
 		/// <param name="recurse">if set to <c>true</c> recurse folders.</param>
 		/// <returns>True if any tasks are found, False if not.</returns>
-		private static void FindTasksInFolder([NotNull] TaskFolder fld, Predicate<Task> filter, ref List<Task> results, bool recurse = true)
+		private static void FindTasksInFolder( TaskFolder fld, Predicate<Task> filter, ref List<Task> results, bool recurse = true)
 		{
 			foreach (var t in fld.GetTasks())
 				try

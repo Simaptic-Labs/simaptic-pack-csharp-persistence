@@ -1,4 +1,3 @@
-﻿using JetBrains.Annotations;
 using System;
 
 namespace Microsoft.Win32.TaskScheduler
@@ -8,7 +7,7 @@ namespace Microsoft.Win32.TaskScheduler
 		/// <summary>Initial call for a Fluent model of creating a task.</summary>
 		/// <param name="path">The path of the program to run.</param>
 		/// <returns>An <see cref="Fluent.ActionBuilder"/> instance.</returns>
-		public Fluent.ActionBuilder Execute([NotNull] string path) => new Fluent.ActionBuilder(new Fluent.BuilderInfo(this), path);
+		public Fluent.ActionBuilder Execute( string path) => new Fluent.ActionBuilder(new Fluent.BuilderInfo(this), path);
 	}
 
 	namespace Fluent
@@ -50,7 +49,7 @@ namespace Microsoft.Win32.TaskScheduler
 			/// <summary>Adds a working directory to the <see cref="ExecAction"/>.</summary>
 			/// <param name="dir">The directory.</param>
 			/// <returns><see cref="ActionBuilder"/> instance.</returns>
-			public ActionBuilder InWorkingDirectory([NotNull] string dir)
+			public ActionBuilder InWorkingDirectory( string dir)
 			{
 				((ExecAction)TaskDef.Actions[0]).WorkingDirectory = dir;
 				return this;
@@ -86,7 +85,7 @@ namespace Microsoft.Win32.TaskScheduler
 			/// <summary>Adds arguments to the <see cref="ExecAction"/>.</summary>
 			/// <param name="args">The arguments.</param>
 			/// <returns><see cref="ActionBuilder"/> instance.</returns>
-			public ActionBuilder WithArguments([NotNull] string args)
+			public ActionBuilder WithArguments( string args)
 			{
 				((ExecAction)TaskDef.Actions[0]).Arguments = args;
 				return this;
@@ -108,7 +107,7 @@ namespace Microsoft.Win32.TaskScheduler
 			/// <summary>Assigns the name of the task and registers it.</summary>
 			/// <param name="name">The name.</param>
 			/// <returns>A registered <see cref="Task"/> instance.</returns>
-			public Task AsTask([NotNull] string name) => tb.ts.RootFolder.RegisterTaskDefinition(name, TaskDef);
+			public Task AsTask( string name) => tb.ts.RootFolder.RegisterTaskDefinition(name, TaskDef);
 
 			/// <summary>Assigns the name of the task and registers it.</summary>
 			/// <param name="name">The name.</param>
@@ -117,7 +116,7 @@ namespace Microsoft.Win32.TaskScheduler
 			/// <param name="password">The password for the userId used to register the task.</param>
 			/// <param name="logonType">A <see cref="TaskLogonType" /> value that defines what logon technique is used to run the registered task.</param>
 			/// <returns>A registered <see cref="Task"/> instance.</returns>
-			public Task AsTask([NotNull] string name, TaskCreation createType, string userId, string password = null, TaskLogonType logonType = TaskLogonType.S4U) => tb.ts.RootFolder.RegisterTaskDefinition(name, TaskDef, createType, userId, password, logonType);
+			public Task AsTask( string name, TaskCreation createType, string userId, string password = null, TaskLogonType logonType = TaskLogonType.S4U) => tb.ts.RootFolder.RegisterTaskDefinition(name, TaskDef, createType, userId, password, logonType);
 		}
 
 		/// <summary>Fluent helper class. Not intended for use.</summary>
@@ -175,7 +174,7 @@ namespace Microsoft.Win32.TaskScheduler
 			/// <summary>Updates a monthly trigger to specify the days of the month on which it will run.</summary>
 			/// <param name="days">The days.</param>
 			/// <returns><see cref="TriggerBuilder"/> instance.</returns>
-			public TriggerBuilder OnTheDays([NotNull] params int[] days)
+			public TriggerBuilder OnTheDays( params int[] days)
 			{
 				((MonthlyTrigger)trb.trigger).DaysOfMonth = days;
 				return trb;
@@ -359,7 +358,7 @@ namespace Microsoft.Win32.TaskScheduler
 			/// <summary>Specifies a date and time on which a trigger will no longer run.</summary>
 			/// <param name="dt">A string representing a DateTime and parsable via <see cref="DateTime.Parse(string)"/>.</param>
 			/// <returns><see cref="TriggerBuilder"/> instance.</returns>
-			public TriggerBuilder Ending([NotNull] string dt)
+			public TriggerBuilder Ending( string dt)
 			{
 				trigger.EndBoundary = DateTime.Parse(dt);
 				return this;
@@ -394,7 +393,7 @@ namespace Microsoft.Win32.TaskScheduler
 			/// <summary>Specifies a repetition interval for the trigger.</summary>
 			/// <param name="span">The interval span string. Must be parsable by <see cref="TimeSpan.Parse(string)"/>.</param>
 			/// <returns><see cref="TriggerBuilder"/> instance.</returns>
-			public TriggerBuilder RepeatingEvery([NotNull] string span)
+			public TriggerBuilder RepeatingEvery( string span)
 			{
 				trigger.Repetition.Interval = TimeSpan.Parse(span);
 				return this;
@@ -412,7 +411,7 @@ namespace Microsoft.Win32.TaskScheduler
 			/// <summary>Specifies the maximum amount of time to repeat the execution of a trigger.</summary>
 			/// <param name="span">The duration span string. Must be parsable by <see cref="TimeSpan.Parse(string)"/>.</param>
 			/// <returns><see cref="TriggerBuilder"/> instance.</returns>
-			public TriggerBuilder RunningAtMostFor([NotNull] string span)
+			public TriggerBuilder RunningAtMostFor( string span)
 			{
 				trigger.Repetition.Duration = TimeSpan.Parse(span);
 				return this;
@@ -446,7 +445,7 @@ namespace Microsoft.Win32.TaskScheduler
 			/// <summary>Specifies a date and time on which a trigger will start.</summary>
 			/// <param name="dt">A string representing a DateTime and parsable via <see cref="DateTime.Parse(string)"/>.</param>
 			/// <returns><see cref="TriggerBuilder"/> instance.</returns>
-			public TriggerBuilder Starting([NotNull] string dt)
+			public TriggerBuilder Starting( string dt)
 			{
 				trigger.StartBoundary = DateTime.Parse(dt);
 				return this;
@@ -484,7 +483,7 @@ namespace Microsoft.Win32.TaskScheduler
 			public TaskDefinition td;
 			public TaskService ts;
 
-			public BuilderInfo([NotNull] TaskService taskSvc)
+			public BuilderInfo( TaskService taskSvc)
 			{
 				ts = taskSvc;
 				td = ts.NewTask();

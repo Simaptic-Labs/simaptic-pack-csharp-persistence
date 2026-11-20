@@ -1,4 +1,3 @@
-﻿using JetBrains.Annotations;
 using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
@@ -17,7 +16,7 @@ namespace Microsoft.Win32.TaskScheduler
 
 		internal TaskFolderCollection() => v1FolderList = new TaskFolder[0];
 
-		internal TaskFolderCollection([NotNull] TaskFolder folder, [NotNull] V2Interop.ITaskFolderCollection iCollection)
+		internal TaskFolderCollection( TaskFolder folder,  V2Interop.ITaskFolderCollection iCollection)
 		{
 			parent = folder;
 			v2FolderList = iCollection;
@@ -51,7 +50,7 @@ namespace Microsoft.Win32.TaskScheduler
 		/// <summary>Gets the specified folder from the collection.</summary>
 		/// <param name="path">The path of the folder to be retrieved.</param>
 		/// <returns>A TaskFolder instance that represents the requested folder.</returns>
-		public TaskFolder this[[NotNull] string path]
+		public TaskFolder this[ string path]
 		{
 			get
 			{
@@ -73,7 +72,7 @@ namespace Microsoft.Win32.TaskScheduler
 		/// This action is technically unfeasible due to limitations of the underlying library. Use the <see
 		/// cref="TaskFolder.CreateFolder(string, string, bool)"/> instead.
 		/// </exception>
-		public void Add([NotNull] TaskFolder item) => throw new NotImplementedException();
+		public void Add( TaskFolder item) => throw new NotImplementedException();
 
 		/// <summary>Removes all items from the <see cref="ICollection{T}"/>.</summary>
 		public void Clear()
@@ -91,7 +90,7 @@ namespace Microsoft.Win32.TaskScheduler
 		/// <summary>Determines whether the <see cref="ICollection{T}"/> contains a specific value.</summary>
 		/// <param name="item">The object to locate in the <see cref="ICollection{T}"/>.</param>
 		/// <returns>true if <paramref name="item"/> is found in the <see cref="ICollection{T}"/>; otherwise, false.</returns>
-		public bool Contains([NotNull] TaskFolder item)
+		public bool Contains( TaskFolder item)
 		{
 			if (v2FolderList != null)
 			{
@@ -144,7 +143,7 @@ namespace Microsoft.Win32.TaskScheduler
 		/// <summary>Determines whether the specified folder exists.</summary>
 		/// <param name="path">The path of the folder.</param>
 		/// <returns>true if folder exists; otherwise, false.</returns>
-		public bool Exists([NotNull] string path)
+		public bool Exists( string path)
 		{
 			try
 			{
@@ -198,7 +197,7 @@ namespace Microsoft.Win32.TaskScheduler
 		/// true if <paramref name="item"/> was successfully removed from the <see cref="ICollection{T}"/>; otherwise, false. This method
 		/// also returns false if <paramref name="item"/> is not found in the original <see cref="ICollection{T}"/>.
 		/// </returns>
-		public bool Remove([NotNull] TaskFolder item)
+		public bool Remove( TaskFolder item)
 		{
 			if (v2FolderList != null)
 			{

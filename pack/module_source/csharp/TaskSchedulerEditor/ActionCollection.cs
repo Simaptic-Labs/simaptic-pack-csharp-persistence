@@ -1,4 +1,3 @@
-﻿using JetBrains.Annotations;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -39,7 +38,7 @@ namespace Microsoft.Win32.TaskScheduler
 
 	/// <summary>Collection that contains the actions that are performed by the task.</summary>
 	[XmlRoot("Actions", Namespace = TaskDefinition.tns, IsNullable = false)]
-	[PublicAPI]
+	
 	public sealed class ActionCollection : IList<Action>, IDisposable, IXmlSerializable, IList, INotifyCollectionChanged, INotifyPropertyChanged
 	{
 		internal const int MaxActions = 32;
@@ -52,14 +51,14 @@ namespace Microsoft.Win32.TaskScheduler
 		private readonly V2Interop.IActionCollection v2Coll;
 		private V2Interop.ITaskDefinition v2Def;
 
-		internal ActionCollection([NotNull] V1Interop.ITask task)
+		internal ActionCollection( V1Interop.ITask task)
 		{
 			v1Task = task;
 			v1Actions = GetV1Actions();
 			PowerShellConversion = Action.TryParse(v1Task.GetDataItem(nameof(PowerShellConversion)), psConvert | PowerShellActionPlatformOption.Version2);
 		}
 
-		internal ActionCollection([NotNull] V2Interop.ITaskDefinition iTaskDef)
+		internal ActionCollection( V2Interop.ITaskDefinition iTaskDef)
 		{
 			v2Def = iTaskDef;
 			v2Coll = iTaskDef.Actions;
@@ -85,7 +84,7 @@ namespace Microsoft.Win32.TaskScheduler
 		/// <summary>Gets or sets the identifier of the principal for the task.</summary>
 		[XmlAttribute]
 		[DefaultValue(null)]
-		[CanBeNull]
+		
 		public string Context
 		{
 			get
@@ -193,7 +192,7 @@ namespace Microsoft.Win32.TaskScheduler
 		/// <exception cref="ArgumentOutOfRangeException"></exception>
 		/// <exception cref="NullReferenceException"></exception>
 		/// <exception cref="InvalidOperationException">Mismatching Id for action and lookup.</exception>
-		[NotNull]
+		
 		public Action this[string actionId]
 		{
 			get
@@ -222,7 +221,7 @@ namespace Microsoft.Win32.TaskScheduler
 
 		/// <summary>Gets or sets a an action at the specified index.</summary>
 		/// <value>The zero-based index of the action to get or set.</value>
-		[NotNull]
+		
 		public Action this[int index]
 		{
 			get
@@ -279,8 +278,8 @@ namespace Microsoft.Win32.TaskScheduler
 		/// <typeparam name="TAction">A type derived from <see cref="Action"/>.</typeparam>
 		/// <param name="action">A derived <see cref="Action"/> class.</param>
 		/// <returns>The bound <see cref="Action"/> that was added to the collection.</returns>
-		[NotNull]
-		public TAction Add<TAction>([NotNull] TAction action) where TAction : Action
+		
+		public TAction Add<TAction>( TAction action) where TAction : Action
 		{
 			if (action == null)
 				throw new ArgumentNullException(nameof(action));
@@ -306,14 +305,14 @@ namespace Microsoft.Win32.TaskScheduler
 		/// Directory that contains either the executable file or the files that are used by the executable file. This value can be null.
 		/// </param>
 		/// <returns>The bound <see cref="ExecAction"/> that was added to the collection.</returns>
-		[NotNull]
-		public ExecAction Add([NotNull] string path, [CanBeNull] string arguments = null, [CanBeNull] string workingDirectory = null) =>
+		
+		public ExecAction Add( string path,  string arguments = null,  string workingDirectory = null) =>
 			Add(new ExecAction(path, arguments, workingDirectory));
 
 		/// <summary>Adds a new <see cref="Action"/> instance to the task.</summary>
 		/// <param name="actionType">Type of task to be created</param>
 		/// <returns>Specialized <see cref="Action"/> instance.</returns>
-		[NotNull]
+		
 		public Action AddNew(TaskActionType actionType)
 		{
 			if (Count >= MaxActions)
@@ -333,7 +332,7 @@ namespace Microsoft.Win32.TaskScheduler
 		/// contain <c>null</c> elements.
 		/// </param>
 		/// <exception cref="ArgumentNullException"><paramref name="actions"/> is <c>null</c>.</exception>
-		public void AddRange([ItemNotNull, NotNull] IEnumerable<Action> actions)
+		public void AddRange( IEnumerable<Action> actions)
 		{
 			if (actions == null)
 				throw new ArgumentNullException(nameof(actions));
@@ -371,7 +370,7 @@ namespace Microsoft.Win32.TaskScheduler
 		/// <summary>Determines whether the <see cref="ICollection{T}"/> contains a specific value.</summary>
 		/// <param name="item">The object to locate in the <see cref="ICollection{T}"/>.</param>
 		/// <returns>true if <paramref name="item"/> is found in the <see cref="ICollection{T}"/>; otherwise, false.</returns>
-		public bool Contains([NotNull] Action item) => Find(a => a.Equals(item)) != null;
+		public bool Contains( Action item) => Find(a => a.Equals(item)) != null;
 
 		/// <summary>Determines whether the specified action type is contained in this collection.</summary>
 		/// <param name="actionType">Type of the action.</param>
@@ -405,7 +404,7 @@ namespace Microsoft.Win32.TaskScheduler
 		/// The number of elements in the source <see cref="ActionCollection"/> is greater than the available space from <paramref
 		/// name="arrayIndex"/> to the end of the destination <paramref name="array"/>.
 		/// </exception>
-		public void CopyTo(int index, [NotNull] Action[] array, int arrayIndex, int count)
+		public void CopyTo(int index,  Action[] array, int arrayIndex, int count)
 		{
 			if (array == null)
 				throw new ArgumentNullException(nameof(array));
@@ -458,7 +457,7 @@ namespace Microsoft.Win32.TaskScheduler
 		/// <returns>
 		/// The zero-based index of the first occurrence of an element that matches the conditions defined by match, if found; otherwise, –1.
 		/// </returns>
-		public int FindIndexOf(int startIndex, int count, [NotNull] Predicate<Action> match)
+		public int FindIndexOf(int startIndex, int count,  Predicate<Action> match)
 		{
 			if (startIndex < 0 || startIndex >= Count)
 				throw new ArgumentOutOfRangeException(nameof(startIndex));
@@ -479,7 +478,7 @@ namespace Microsoft.Win32.TaskScheduler
 		/// <returns>
 		/// The zero-based index of the first occurrence of an element that matches the conditions defined by match, if found; otherwise, –1.
 		/// </returns>
-		public int FindIndexOf([NotNull] Predicate<Action> match) => FindIndexOf(0, Count, match);
+		public int FindIndexOf( Predicate<Action> match) => FindIndexOf(0, Count, match);
 
 		/// <summary>Retrieves an enumeration of each of the actions.</summary>
 		/// <returns>
@@ -511,7 +510,7 @@ namespace Microsoft.Win32.TaskScheduler
 		/// <summary>Inserts an action at the specified index.</summary>
 		/// <param name="index">The zero-based index at which action should be inserted.</param>
 		/// <param name="action">The action to insert into the list.</param>
-		public void Insert(int index, [NotNull] Action action)
+		public void Insert(int index,  Action action)
 		{
 			if (action == null)
 				throw new ArgumentNullException(nameof(action));
@@ -554,7 +553,7 @@ namespace Microsoft.Win32.TaskScheduler
 		/// true if <paramref name="item"/> was successfully removed from the <see cref="ICollection{T}"/>; otherwise, false. This method
 		/// also returns false if <paramref name="item"/> is not found in the original <see cref="ICollection{T}"/>.
 		/// </returns>
-		public bool Remove([NotNull] Action item)
+		public bool Remove( Action item)
 		{
 			var idx = IndexOf(item);
 			if (idx != -1)
@@ -594,7 +593,7 @@ namespace Microsoft.Win32.TaskScheduler
 
 		/// <summary>Copies the elements of the <see cref="ActionCollection"/> to a new array.</summary>
 		/// <returns>An array containing copies of the elements of the <see cref="ActionCollection"/>.</returns>
-		[NotNull, ItemNotNull]
+		
 		public Action[] ToArray()
 		{
 			var ret = new Action[Count];

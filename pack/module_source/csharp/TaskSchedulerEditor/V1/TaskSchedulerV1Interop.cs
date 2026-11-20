@@ -1,6 +1,5 @@
 using System;
 using System.Runtime.InteropServices;
-using JetBrains.Annotations;
 // ReSharper disable InconsistentNaming
 // ReSharper disable FieldCanBeMadeReadOnly.Global
 
@@ -323,12 +322,12 @@ namespace Microsoft.Win32.TaskScheduler.V1Interop
 		[return: MarshalAs(UnmanagedType.Interface)]
 		IEnumWorkItems Enum();
 		[return: MarshalAs(UnmanagedType.Interface)]
-		ITask Activate([In, MarshalAs(UnmanagedType.LPWStr)][NotNull] string Name, [In, MarshalAs(UnmanagedType.LPStruct)] Guid riid);
-		void Delete([In, MarshalAs(UnmanagedType.LPWStr)][NotNull] string Name);
+		ITask Activate([In, MarshalAs(UnmanagedType.LPWStr)] string Name, [In, MarshalAs(UnmanagedType.LPStruct)] Guid riid);
+		void Delete([In, MarshalAs(UnmanagedType.LPWStr)] string Name);
 		[return: MarshalAs(UnmanagedType.Interface)]
-		ITask NewWorkItem([In, MarshalAs(UnmanagedType.LPWStr)][NotNull] string TaskName, [In, MarshalAs(UnmanagedType.LPStruct)] Guid rclsid, [In, MarshalAs(UnmanagedType.LPStruct)] Guid riid);
-		void AddWorkItem([In, MarshalAs(UnmanagedType.LPWStr)][NotNull] string TaskName, [In, MarshalAs(UnmanagedType.Interface)] ITask WorkItem);
-		void IsOfType([In, MarshalAs(UnmanagedType.LPWStr)][NotNull] string TaskName, [In, MarshalAs(UnmanagedType.LPStruct)] Guid riid);
+		ITask NewWorkItem([In, MarshalAs(UnmanagedType.LPWStr)] string TaskName, [In, MarshalAs(UnmanagedType.LPStruct)] Guid rclsid, [In, MarshalAs(UnmanagedType.LPStruct)] Guid riid);
+		void AddWorkItem([In, MarshalAs(UnmanagedType.LPWStr)] string TaskName, [In, MarshalAs(UnmanagedType.Interface)] ITask WorkItem);
+		void IsOfType([In, MarshalAs(UnmanagedType.LPWStr)] string TaskName, [In, MarshalAs(UnmanagedType.LPStruct)] Guid riid);
 	}
 
 	[Guid("148BD528-A2AB-11CE-B11F-00AA00530503"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown), System.Security.SuppressUnmanagedCodeSecurity]

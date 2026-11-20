@@ -5,14 +5,13 @@ using System.ComponentModel;
 using System.Runtime.InteropServices;
 using System.Xml.Serialization;
 using Microsoft.Win32.TaskScheduler.V2Interop;
-using JetBrains.Annotations;
 
 namespace Microsoft.Win32.TaskScheduler
 {
 	/// <summary>
 	/// Pair of name and value.
 	/// </summary>
-	[PublicAPI]
+	
 	public class NameValuePair : IXmlSerializable, INotifyPropertyChanged, ICloneable, IEquatable<NameValuePair>, IEquatable<ITaskNamedValuePair>
 	{
 		private readonly ITaskNamedValuePair v2Pair;
@@ -28,12 +27,12 @@ namespace Microsoft.Win32.TaskScheduler
 		/// </summary>
 		public NameValuePair() { }
 
-		internal NameValuePair([NotNull] ITaskNamedValuePair iPair)
+		internal NameValuePair( ITaskNamedValuePair iPair)
 		{
 			v2Pair = iPair;
 		}
 
-		internal NameValuePair([NotNull] string name, [NotNull] string value)
+		internal NameValuePair( string name,  string value)
 		{
 			if (string.IsNullOrEmpty(name) || string.IsNullOrEmpty(value))
 				throw new ArgumentException("Both name and value must be non-empty strings.");
@@ -49,7 +48,7 @@ namespace Microsoft.Win32.TaskScheduler
 		/// <value>
 		/// The name.
 		/// </value>
-		[NotNull]
+		
 		public string Name
 		{
 			get { return v2Pair == null ? name : v2Pair.Name; }
@@ -62,7 +61,7 @@ namespace Microsoft.Win32.TaskScheduler
 		/// <value>
 		/// The value.
 		/// </value>
-		[NotNull]
+		
 		public string Value
 		{
 			get { return v2Pair == null ? value : v2Pair.Value; }
@@ -73,7 +72,7 @@ namespace Microsoft.Win32.TaskScheduler
 		/// Clones this instance.
 		/// </summary>
 		/// <returns>A copy of an unbound <see cref="NameValuePair"/>.</returns>
-		[NotNull]
+		
 		public NameValuePair Clone() => new NameValuePair(Name, Value);
 
 		object ICloneable.Clone() => Clone();
@@ -99,7 +98,7 @@ namespace Microsoft.Win32.TaskScheduler
 		/// <summary>Indicates whether the current object is equal to another object of the same type.</summary>
 		/// <param name="other">An object to compare with this object.</param>
 		/// <returns>true if the current object is equal to the <paramref name="other"/> parameter; otherwise, false.</returns>
-		public bool Equals([NotNull] NameValuePair other) => other.Name == Name && other.Value == Value;
+		public bool Equals( NameValuePair other) => other.Name == Name && other.Value == Value;
 
 		/// <summary>Indicates whether the current object is equal to another object of the same type.</summary>
 		/// <param name="other">An object to compare with this object.</param>
@@ -166,7 +165,7 @@ namespace Microsoft.Win32.TaskScheduler
 	/// <summary>
 	/// Contains a collection of name-value pairs.
 	/// </summary>
-	[PublicAPI]
+	
 	public sealed class NamedValueCollection : IDisposable, ICollection<NameValuePair>, IDictionary<string, string>, INotifyCollectionChanged, INotifyPropertyChanged
 	{
 		private ITaskNamedValueCollection v2Coll;
@@ -182,7 +181,7 @@ namespace Microsoft.Win32.TaskScheduler
 		/// </summary>
 		public event PropertyChangedEventHandler PropertyChanged;
 
-		internal NamedValueCollection([NotNull] ITaskNamedValueCollection iColl) { v2Coll = iColl; }
+		internal NamedValueCollection( ITaskNamedValueCollection iColl) { v2Coll = iColl; }
 
 		internal NamedValueCollection()
 		{
@@ -192,7 +191,7 @@ namespace Microsoft.Win32.TaskScheduler
 		[XmlIgnore]
 		internal bool AttributedXmlFormat { get; set; } = true;
 
-		internal void Bind([NotNull] ITaskNamedValueCollection iTaskNamedValueCollection)
+		internal void Bind( ITaskNamedValueCollection iTaskNamedValueCollection)
 		{
 			v2Coll = iTaskNamedValueCollection;
 			v2Coll.Clear();
@@ -204,7 +203,7 @@ namespace Microsoft.Win32.TaskScheduler
 		/// Copies current <see cref="NamedValueCollection"/> to another.
 		/// </summary>
 		/// <param name="destCollection">The destination collection.</param>
-		public void CopyTo([NotNull] NamedValueCollection destCollection)
+		public void CopyTo( NamedValueCollection destCollection)
 		{
 			if (v2Coll != null)
 			{
@@ -237,7 +236,7 @@ namespace Microsoft.Win32.TaskScheduler
 		/// <value>
 		/// The names.
 		/// </value>
-		[ItemNotNull, NotNull]
+		
 		public ICollection<string> Names
 		{
 			get
@@ -258,7 +257,7 @@ namespace Microsoft.Win32.TaskScheduler
 		/// <value>
 		/// The values.
 		/// </value>
-		[ItemNotNull, NotNull]
+		
 		public ICollection<string> Values
 		{
 			get
@@ -278,7 +277,7 @@ namespace Microsoft.Win32.TaskScheduler
 		/// </summary>
 		/// <param name="index">The index of the item being requested.</param>
 		/// <returns>The value of the name-value pair at the specified index.</returns>
-		[NotNull]
+		
 		public string this[int index]
 		{
 			get
@@ -296,14 +295,14 @@ namespace Microsoft.Win32.TaskScheduler
 		/// <returns>Value for the name, or null if not found.</returns>
 		public string this[string name]
 		{
-			[CanBeNull]
+			
 			get
 			{
 				string ret;
 				TryGetValue(name, out ret);
 				return ret;
 			}
-			[NotNull]
+			
 			set
 			{
 				int idx;
@@ -347,7 +346,7 @@ namespace Microsoft.Win32.TaskScheduler
 		/// Adds an item to the <see cref="T:System.Collections.Generic.ICollection`1" />.
 		/// </summary>
 		/// <param name="item">The object to add to the <see cref="T:System.Collections.Generic.ICollection`1" />.</param>
-		public void Add([NotNull] NameValuePair item)
+		public void Add( NameValuePair item)
 		{
 			if (v2Coll != null)
 				v2Coll.Create(item.Name, item.Value);
@@ -361,7 +360,7 @@ namespace Microsoft.Win32.TaskScheduler
 		/// </summary>
 		/// <param name="name">The name associated with a value in a name-value pair.</param>
 		/// <param name="value">The value associated with a name in a name-value pair.</param>
-		public void Add([NotNull] string name, [NotNull] string value)
+		public void Add( string name,  string value)
 		{
 			Add(new NameValuePair(name, value));
 		}
@@ -370,7 +369,7 @@ namespace Microsoft.Win32.TaskScheduler
 		/// Adds the elements of the specified collection to the end of <see cref="NamedValueCollection"/>.
 		/// </summary>
 		/// <param name="items">The collection of whose elements should be added to the end of <see cref="NamedValueCollection"/>.</param>
-		public void AddRange([ItemNotNull, NotNull] IEnumerable<NameValuePair> items)
+		public void AddRange( IEnumerable<NameValuePair> items)
 		{
 			if (v2Coll != null)
 			{
@@ -423,7 +422,7 @@ namespace Microsoft.Win32.TaskScheduler
 		/// </summary>
 		/// <param name="name">The name associated with a value in a name-value pair.</param>
 		/// <returns><c>true</c> if item successfully removed; <c>false</c> otherwise.</returns>
-		public bool Remove([NotNull] string name)
+		public bool Remove( string name)
 		{
 			var i = -1;
 			NameValuePair nvp = null;
